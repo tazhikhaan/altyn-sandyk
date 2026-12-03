@@ -378,6 +378,7 @@ textarea.inp{min-height:70px;resize:vertical}
 <script>
 /* ===== SETTINGS ===== */
 var API_URL = "https://script.google.com/macros/s/AKfycbyCaRCEGJ2RiXJ70scZsvn54LxHwzUVWy9dliltllGMlTPT0PczwQgYt0M_U-ovfkvN/exec";             // Google Apps Script web app URL (ends with /exec)
+var VIDEO_FILE = "";          // e.g. "video.mp4" — a file in this repo (preferred over YouTube)
 var YOUTUBE_ID = "";          // e.g. "dQw4w9WgXcQ" — paste the video id here
 var VIDEO_VERTICAL = true;
 var PHOTOS = ["https://i9.photo.2gis.com/photo-gallery/97085f54-4dd2-4923-842c-5bcb8d23a351.jpg", "https://i0.photo.2gis.com/photo-gallery/4338867e-4525-4f65-9a16-5df26dd093d4.jpg", "https://i9.photo.2gis.com/photo-gallery/ef0c403b-7e4b-4600-9ec0-b729f350211f.jpg", "https://i4.photo.2gis.com/photo-gallery/d3f09f18-fb92-4035-888d-4d9feaf6f990.jpg", "https://i3.photo.2gis.com/photo-gallery/ca077fe0-c51f-4fe5-9ad8-6c3ed0dee7f4.jpg"];              // e.g. ["photos/1.jpg","photos/2.jpg"] — venue photos for the carousel    // true for a phone (vertical) video, false for horizontal
@@ -426,7 +427,20 @@ tick(); setInterval(tick, 1000);
 
 /* video: YouTube player created on the chest tap, plays when scrolled into view */
 var player = null, playerReady = false, videoSeen = false;
+var vEl = null;
 function initVideo() {
+  if (VIDEO_FILE && !vEl) {
+    var box = document.getElementById("vbox");
+    if (!VIDEO_VERTICAL) box.classList.add("wide");
+    document.getElementById("vph").hidden = true;
+    vEl = document.createElement("video");
+    vEl.src = VIDEO_FILE; vEl.playsInline = true; vEl.setAttribute("playsinline", ""); vEl.preload = "auto"; vEl.controls = true; vEl.loop = true;
+    vEl.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover";
+    box.appendChild(vEl);
+    // unlock sound playback during the chest tap
+    var p = vEl.play(); if (p && p.then) p.then(function () { if (!videoSeen) vEl.pause(); }).catch(function () {});
+    return;
+  }
   if (!YOUTUBE_ID || player) return;
   var box = document.getElementById("vbox");
   if (!VIDEO_VERTICAL) box.classList.add("wide");
@@ -459,6 +473,20 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       videoSeen = e.isIntersecting;
+      if (vEl) {
+        if (e.isIntersecting) {
+          vEl.muted = false;
+          vEl.play().catch(function () {
+            vEl.muted = true; vEl.play().catch(function () {});
+            if (!document.getElementById("unmute")) {
+              var b = document.createElement("button"); b.id = "unmute"; b.className = "btn"; b.type = "button"; b.textContent = "🔊 Дыбысты қосу";
+              b.onclick = function () { vEl.muted = false; vEl.play(); b.remove(); };
+              document.getElementById("vbox").appendChild(b);
+            }
+          });
+        } else vEl.pause();
+        return;
+      }
       if (!playerReady) return;
       if (e.isIntersecting) playVideo(); else if (player.pauseVideo) player.pauseVideo();
     });
