@@ -438,7 +438,7 @@ function initVideo() {
     vEl.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover";
     box.appendChild(vEl);
     // unlock sound playback during the chest tap
-    var p = vEl.play(); if (p && p.then) p.then(function () { if (!videoSeen) vEl.pause(); }).catch(function () {});
+    var p = vEl.play(); if (p && p.then) p.then(function () { if (!videoSeen) { vEl.pause(); vEl.currentTime = 0; } }).catch(function () {});
     return;
   }
   if (!YOUTUBE_ID || player) return;
