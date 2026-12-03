@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Алтын сандық</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="«Алтын сандық» — шақыру">
+<meta property="og:description" content="5 желтоқсан, сенбі, 19:00 · Saba мейрамханасы">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one vertical scroll of framed "screens"; chest cover overlays until opened. Single warm-dark look by design. */
+:root{
+  --bg:#2b150b; --bg2:#4a2412; --ember:#6b3214;
+  --or:#e0782c; --or2:#f29a4a; --gold:#e2b45a; --gold2:#f6d892;
+  --cream:#fbf1e1; --ink:#3a1d0e; --muted:#9a7a60; --line:#e0b48a;
+  --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body:Montserrat, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-feature-settings:"lnum"}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+
+.screen{position:relative;min-height:100vh;min-height:100svh;display:flex;justify-content:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 30%,var(--ember) 0%,var(--bg2) 40%,var(--bg) 100%)}
+.screen.light{background:var(--cream);color:var(--ink)}
+.pat{position:absolute;inset:0;opacity:.09;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 50 C30 36 16 36 16 26 C16 18 24 16 27 21 C29 25 25 28 22 26 M30 50 C30 36 44 36 44 26 C44 18 36 16 33 21 C31 25 35 28 38 26' fill='none' stroke='%23f6d892' stroke-width='2'/%3E%3C/svg%3E")}
+.light .pat{opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 50 C30 36 16 36 16 26 C16 18 24 16 27 21 C29 25 25 28 22 26 M30 50 C30 36 44 36 44 26 C44 18 36 16 33 21 C31 25 35 28 38 26' fill='none' stroke='%237a3a14' stroke-width='2'/%3E%3C/svg%3E")}
+.frame{position:absolute;inset:14px;border:1.5px solid rgba(226,180,90,.55);border-radius:6px;pointer-events:none}
+.frame::after{content:"";position:absolute;inset:5px;border:1px solid rgba(226,180,90,.3);border-radius:4px}
+.light .frame{border-color:rgba(160,80,30,.45)}.light .frame::after{border-color:rgba(160,80,30,.25)}
+.corner{position:absolute;width:64px;height:64px;pointer-events:none}
+.corner.tl{top:8px;left:8px}.corner.tr{top:8px;right:8px;transform:scaleX(-1)}
+.corner.bl{bottom:8px;left:8px;transform:scaleY(-1)}.corner.br{bottom:8px;right:8px;transform:scale(-1,-1)}
+.in{position:relative;z-index:2;width:100%;max-width:440px;padding:64px max(34px, env(safe-area-inset-left,0px)) 64px max(34px, env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0}
+
+.sub{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--or2);font-weight:600}
+.title{font-family:var(--display);font-weight:700;font-size:clamp(38px,12vw,50px);line-height:1.05;letter-spacing:3px;color:var(--gold2);
+  text-shadow:0 2px 0 #7a3a10,0 0 24px rgba(242,154,74,.45)}
+h2{font-family:var(--display);font-size:32px;font-weight:700;color:var(--gold2);line-height:1.12;text-wrap:balance}
+.light h2{color:#8a3c12}
+.divider{display:flex;align-items:center;gap:10px;width:70%;margin:18px auto}
+.divider i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.divider span{color:var(--gold)}
+p.body{font-size:15px;line-height:1.65;color:#f3e3c9;max-width:34ch}
+.light p.body{color:#4a2a18}
+p.body + p.body{margin-top:12px}
+.hl{color:var(--gold2);font-weight:700}.hl2{color:var(--or2);font-weight:700}
+.small{font-size:12.5px;opacity:.88}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 34px;border-radius:40px;font-weight:700;font-size:15px;letter-spacing:.3px;
+  background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;box-shadow:0 6px 20px rgba(224,120,44,.45),inset 0 1px 0 rgba(255,255,255,.4);border:1px solid var(--gold2);
+  transition:transform .15s ease, box-shadow .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--gold2);box-shadow:none;border:1.5px solid var(--gold)}
+.btn.block{display:flex;width:100%}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* cover */
+#cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;align-items:center;transition:opacity .9s ease, visibility .9s;
+  background:radial-gradient(ellipse at 50% 30%,var(--ember) 0%,var(--bg2) 40%,var(--bg) 100%)}
+#cover.gone{opacity:0;visibility:hidden}
+.chest{width:210px;height:190px;margin:26px 0 18px;filter:drop-shadow(0 0 30px rgba(242,154,74,.55));overflow:visible}
+.chest .lid{transform-origin:105px 80px;transform-box:view-box;transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.chest.open .lid{transform:translateY(-14px) rotate(-14deg)}
+.chest .burst{opacity:0;transition:opacity .8s ease .2s}
+.chest.open .burst{opacity:1}
+.sparkle{animation:tw 2.4s ease-in-out infinite}
+.sparkle:nth-child(2){animation-delay:.6s}.sparkle:nth-child(3){animation-delay:1.2s}.sparkle:nth-child(4){animation-delay:1.8s}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 6px 20px rgba(224,120,44,.45),0 0 0 0 rgba(242,154,74,.5)}50%{box-shadow:0 6px 20px rgba(224,120,44,.45),0 0 0 12px rgba(242,154,74,0)}}
+.cover-text{font-family:var(--display);font-style:italic;font-size:21px;line-height:1.55;color:#fbe3c0}
+
+/* details */
+.card{background:rgba(255,240,215,.07);border:1px solid rgba(226,180,90,.4);border-radius:14px;padding:12px 18px;width:100%;margin-top:22px}
+.row{display:flex;gap:12px;align-items:center;text-align:left;font-size:15.5px;padding:7px 0}
+.row b{color:var(--gold2)}
+.dress-art{width:200px;height:130px;filter:drop-shadow(0 0 14px rgba(242,154,74,.35))}
+.orn{flex:0 0 24px;width:24px;height:20px;margin-top:1px}
+.card.dress .row{align-items:flex-start;font-size:15px;line-height:1.45;padding:9px 0}
+.card.dress .row + .row{border-top:1px solid rgba(226,180,90,.18)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;width:100%;max-width:300px}
+.cd div{padding:10px 0;border-radius:10px;background:linear-gradient(180deg,#f29a4a,#c45e1c);border:1px solid var(--gold2)}
+.cd b{display:block;font-size:26px;font-family:var(--display);color:#fff;font-variant-numeric:tabular-nums}
+.cd span{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#ffe9cc}
+
+/* video */
+.vbox{width:100%;aspect-ratio:9/14;max-height:58vh;border-radius:16px;border:2px solid var(--gold);background:linear-gradient(160deg,#5a2a10,#1d0d05);
+  position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(242,154,74,.3);overflow:hidden;max-width:100%}
+.vbox.wide{aspect-ratio:16/9}
+.vbox iframe,#ytp{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vph{display:flex;flex-direction:column;align-items:center;gap:16px;color:var(--gold2);font-size:13px;padding:20px}
+.playc{width:76px;height:76px;border-radius:50%;background:rgba(242,154,74,.9);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(242,154,74,.2)}
+.playc i{width:0;height:0;border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+#unmute{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;padding:10px 18px;font-size:13px}
+
+/* map */
+.map{width:100%;height:240px;border-radius:16px;overflow:hidden;border:2px solid var(--gold);position:relative;background:#efe2cb;display:block}
+.addr-name{margin-top:16px;font-size:18px;font-weight:700;color:var(--gold2)}
+.btns{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:20px}
+.phone-num{font-size:13px;color:var(--gold2);opacity:.85;margin-top:2px;user-select:all}
+
+/* carousel */
+.car{position:relative;width:100%;border-radius:16px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 30px rgba(242,154,74,.25)}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.car-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;aspect-ratio:4/5;max-height:62vh;position:relative;background:linear-gradient(160deg,#7a3a14,#2b150b)}
+.car-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.car-slide .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gold2);font-size:14px}
+.car-slide .ph b{font-size:44px}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:rgba(43,21,11,.6);color:var(--gold2);font-size:26px;line-height:1;border:1px solid rgba(246,216,146,.5)}
+.car-btn.prev{left:8px}.car-btn.next{right:8px}
+.car-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.car-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .2s}
+.car-dots i.on{background:var(--gold2);width:18px;border-radius:4px}
+
+/* form */
+form{width:100%;text-align:left;margin-top:18px;display:flex;flex-direction:column;gap:6px}
+label.l{font-size:12.5px;font-weight:600;color:#8a3c12;margin-top:12px}
+.inp{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;font:inherit;font-size:15px;color:var(--ink)}
+.inp::placeholder{color:#b39880}
+textarea.inp{min-height:70px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;text-align:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 10px;font-weight:600;color:#6a4a30;transition:all .15s}
+.opt input:checked + span{background:var(--or);border-color:var(--or);color:#fff}
+.opt input:focus-visible + span{outline:2px solid var(--or);outline-offset:2px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.stack .opt input:checked + span{background:#fff3e6;color:#8a3c12;border:2px solid var(--or)}
+.codenote{margin-top:12px;text-align:center;font-size:13.5px;line-height:1.5;color:#6a4a30;background:#fff3e6;border:1px dashed var(--or);border-radius:12px;padding:12px 14px}
+.codenote b{color:#8a3c12}
+.err{color:#b3261e;font-size:13px;min-height:18px;margin-top:6px;text-align:center}
+#countWrap[hidden]{display:none}
+
+/* tickets */
+.tickets{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
+.ticket{width:150px;background:linear-gradient(160deg,#fff4d6,#f2d290);color:var(--ink);border-radius:10px;padding:14px 10px;border:2px solid var(--gold);
+  box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 24px rgba(242,180,90,.35);animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+.ticket:nth-child(2){animation-delay:.15s}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+.ticket .k{font-size:10px;font-weight:700;letter-spacing:1px;color:#8a3c12;margin-top:2px}
+.ticket .n{font-family:var(--display);font-size:50px;font-weight:700;color:var(--or);line-height:1;margin-top:8px;padding-top:8px;border-top:1px dashed #d9b38c}
+.ticket .d{font-size:9.5px;color:var(--muted);margin-top:4px}
+.sign{font-family:var(--display);font-size:28px;font-weight:700;color:var(--gold2)}
+.quote{font-family:var(--display);font-style:italic;font-size:21px;color:#fbe3c0;line-height:1.35}
+.demo{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:6px 12px;border-radius:20px;white-space:nowrap}
+
+.reveal{opacity:1;transform:none;transition:opacity .8s ease, transform .8s ease}
+.js .reveal.pre{opacity:0;transform:translateY(24px)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="crn" viewBox="0 0 64 64"><path d="M4 60 V20 C4 10 10 4 20 4 H60 M10 54 V24 C10 15 15 10 24 10 H54" fill="none" stroke="#e2b45a" stroke-width="1.6"/>
+   <path d="M18 18 C30 18 32 30 24 32 C18 33 18 26 22 26 M18 18 C18 30 30 32 32 24 C33 18 26 18 26 22" fill="none" stroke="#f29a4a" stroke-width="2"/></symbol>
+  <symbol id="horn" viewBox="0 0 120 40"><path d="M60 36 C60 22 44 20 36 26 C28 32 18 28 18 18 C18 8 32 6 34 16 C35 22 28 24 26 19 M60 36 C60 22 76 20 84 26 C92 32 102 28 102 18 C102 8 88 6 86 16 C85 22 92 24 94 19 M4 36 H40 M80 36 H116" fill="none" stroke="#e2b45a" stroke-width="2.2" stroke-linecap="round"/><circle cx="60" cy="10" r="4" fill="#f29a4a"/></symbol>
+  <g id="corners"></g>
+ </defs>
+</svg>
+
+<!-- COVER -->
+<div id="cover" role="dialog" aria-label="Шақыру">
+ <div class="pat"></div><div class="frame"></div>
+ <svg class="corner tl"><use href="#crn"/></svg><svg class="corner tr"><use href="#crn"/></svg><svg class="corner bl"><use href="#crn"/></svg><svg class="corner br"><use href="#crn"/></svg>
+ <div class="in">
+  <div class="sub">Кезекті кездесуге шақыру</div>
+  <svg width="140" height="40" style="margin:16px 0 6px"><use href="#horn"/></svg>
+  <div class="title">«АЛТЫН<br>САНДЫҚ»</div>
+  <svg class="chest" id="chest" viewBox="0 0 210 190" aria-hidden="true">
+   <defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a1521f"/><stop offset="1" stop-color="#5e2a0e"/></linearGradient>
+   <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe3a2"/><stop offset=".5" stop-color="#d9a446"/><stop offset="1" stop-color="#a8721f"/></linearGradient>
+   <radialGradient id="glow"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+   <ellipse cx="105" cy="72" rx="95" ry="40" fill="url(#glow)"/>
+   <g class="burst"><ellipse cx="105" cy="78" rx="70" ry="30" fill="url(#glow)"/><circle cx="85" cy="70" r="6" fill="#f6d892"/><circle cx="105" cy="64" r="7" fill="#fbe3a2"/><circle cx="125" cy="70" r="6" fill="#e2b45a"/></g>
+   <rect x="25" y="80" width="160" height="90" rx="6" fill="url(#wd)" stroke="url(#gd)" stroke-width="4"/>
+   <path d="M60 80 V170 M150 80 V170" stroke="url(#gd)" stroke-width="7"/>
+   <path d="M105 130 C105 118 92 116 88 122 C84 128 90 134 94 130 M105 130 C105 118 118 116 122 122 C126 128 120 134 116 130" fill="none" stroke="#fbe3a2" stroke-width="2.4"/>
+   <g class="lid">
+    <path d="M25 80 C25 30 185 30 185 80 Z" fill="url(#wd)" stroke="url(#gd)" stroke-width="4"/>
+    <path d="M60 42 V80 M150 42 V80" stroke="url(#gd)" stroke-width="7"/>
+    <rect x="94" y="72" width="22" height="26" rx="4" fill="url(#gd)"/><circle cx="105" cy="83" r="3.5" fill="#5e2a0e"/><rect x="103.5" y="84" width="3" height="8" fill="#5e2a0e"/>
+   </g>
+   <g fill="#fff3c4"><circle class="sparkle" cx="40" cy="22" r="2"/><circle class="sparkle" cx="172" cy="28" r="2.5"/><circle class="sparkle" cx="120" cy="12" r="1.6"/><circle class="sparkle" cx="80" cy="16" r="1.4"/></g>
+  </svg>
+  <p class="cover-text">Құрметті достар!<br>Сіздерге арналған сандықтың<br>қақпағын ашыңыздар…</p>
+  <div style="margin-top:28px"><button class="btn pulse" id="openBtn" type="button">🗝️ Сандықты ашу</button></div>
+ </div>
+</div>
+
+<main id="main">
+<!-- INVITATION -->
+<section class="screen" id="invite">
+ <div class="pat"></div><div class="frame"></div>
+ <svg class="corner tl"><use href="#crn"/></svg><svg class="corner tr"><use href="#crn"/></svg><svg class="corner bl"><use href="#crn"/></svg><svg class="corner br"><use href="#crn"/></svg>
+ <div class="in reveal">
+  <svg width="120" height="40"><use href="#horn"/></svg>
+  <h2 style="margin-top:10px">Ассалаумағалейкум,<br>қадірлі достар!</h2>
+  <div class="divider"><i></i><span>✦</span><i></i></div>
+  <p class="body">«Ырыс алды — ынтымақ» демекші, біздің <span class="hl">«Алтын сандығымыз»</span> тағы толып, кезекті кездесудің уақыты келді!</p>
+  <p class="body">Міне, <span class="hl2">2026 жылдың соңғы, қорытынды кездесуі</span> де келіп жетті! Өтіп бара жатқан жылды бір дастарқан басында бірге шығарып салайық!</p>
+  <p class="body">Сіздерді жан жарларыңызбен бірге қадірлі қонағымыз болуға шақырамыз!</p>
+  <div class="card">
+   <div class="row"><span>📅</span><span><b>5 желтоқсан</b>, сенбі</span></div>
+   <div class="row"><span>🕖</span><span>Сағат <b>19:00</b></span></div>
+   <div class="row"><span>📍</span><span><b>Saba</b> мейрамханасы</span></div>
+  </div>
+  <div class="sub" style="margin-top:22px;font-size:10.5px" id="cdLabel">Кездесуге дейін қалды</div>
+  <div class="cd" id="cd"><div><b id="cdD">00</b><span>күн</span></div><div><b id="cdH">00</b><span>сағат</span></div><div><b id="cdM">00</b><span>минут</span></div><div><b id="cdS">00</b><span>секунд</span></div></div>
+  <div class="small" style="margin-top:12px;color:var(--gold2)" id="ny">🎄 Жаңа жылға дейін: — күн</div>
+ </div>
+</section>
+
+
+
+
+
+<!-- MAP -->
+<section class="screen" id="place">
+ <div class="pat"></div><div class="frame"></div>
+ <svg class="corner tl"><use href="#crn"/></svg><svg class="corner tr"><use href="#crn"/></svg><svg class="corner bl"><use href="#crn"/></svg><svg class="corner br"><use href="#crn"/></svg>
+ <div class="in reveal">
+  <svg width="120" height="40"><use href="#horn"/></svg>
+  <h2 style="margin:10px 0 0">Кездесу орны</h2>
+  <div class="divider"><i></i><span>✦</span><i></i></div>
+  <div class="car" id="car" hidden>
+   <div class="car-track" id="carTrack" tabindex="0" aria-label="Мейрамхана суреттері"></div>
+   <button class="car-btn prev" type="button" id="carPrev" aria-label="Алдыңғы">‹</button>
+   <button class="car-btn next" type="button" id="carNext" aria-label="Келесі">›</button>
+   <div class="car-dots" id="carDots"></div>
+  </div>
+  <a class="map" id="mapPic" href="https://2gis.kz/shymkent/firm/70000001104142975" target="_blank" rel="noopener" aria-label="Картадан ашу">
+   <svg width="100%" height="100%" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="320" height="240" fill="#efe2cb"/>
+    <g fill="#e3d2b6"><rect x="10" y="8" width="90" height="64" rx="4"/><rect x="120" y="8" width="80" height="64" rx="4"/><rect x="220" y="8" width="90" height="64" rx="4"/><rect x="10" y="100" width="90" height="52" rx="4"/><rect x="220" y="100" width="90" height="52" rx="4"/><rect x="10" y="180" width="90" height="56" rx="4"/><rect x="120" y="180" width="80" height="56" rx="4"/><rect x="220" y="180" width="90" height="56" rx="4"/></g>
+    <rect x="120" y="100" width="80" height="52" rx="4" fill="#c7e0b5"/>
+    <g stroke="#fff" stroke-width="12"><path d="M0 86 H320"/><path d="M0 166 H320"/><path d="M110 0 V240"/><path d="M210 0 V240"/></g>
+    <text x="236" y="83" font-size="9" fill="#8a6a50" font-family="Montserrat, sans-serif">Қазыбек би к.</text>
+   </svg>
+   <span style="position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);text-align:center">
+    <span style="display:block;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;white-space:nowrap;margin-bottom:4px">Saba 🍽️</span>
+    <svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 43 C17 43 2 26 2 16 A15 15 0 0 1 32 16 C32 26 17 43 17 43Z" fill="#e0782c" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16" r="6" fill="#fff"/></svg>
+   </span>
+  </a>
+  <div class="addr-name">Saba мейрамханасы</div>
+  <div class="small" style="margin-top:4px;font-size:14px">Шымкент қ., Қазыбек би көшесі, 12</div>
+  <div class="btns">
+   <a class="btn block" href="https://2gis.kz/shymkent/firm/70000001104142975" target="_blank" rel="noopener">📍 Картадан ашу</a>
+  </div>
+ </div>
+</section>
+
+<!-- VIDEO -->
+<section class="screen" id="video">
+ <div class="pat"></div><div class="frame"></div>
+ <svg class="corner tl"><use href="#crn"/></svg><svg class="corner tr"><use href="#crn"/></svg><svg class="corner bl"><use href="#crn"/></svg><svg class="corner br"><use href="#crn"/></svg>
+ <div class="in reveal">
+  <svg width="120" height="40"><use href="#horn"/></svg>
+  <h2 style="margin:10px 0 0">Біз бірге отыратын<br>әдемі орын ✨</h2>
+  <div class="divider"><i></i><span>✦</span><i></i></div>
+  <p class="body" style="margin-bottom:18px">Міне, осындай керемет орында бірге отырамыз! Сіздер үшін түрлі ойындар мен қызықты тапсырмалар дайындадық 🎲</p>
+  <div class="vbox" id="vbox">
+   <div class="vph" id="vph"><div class="playc"><i></i></div><div>Бейне жақында осында болады</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- DRESS CODE -->
+<section class="screen" id="dress">
+ <div class="pat"></div><div class="frame"></div>
+ <svg class="corner tl"><use href="#crn"/></svg><svg class="corner tr"><use href="#crn"/></svg><svg class="corner bl"><use href="#crn"/></svg><svg class="corner br"><use href="#crn"/></svg>
+ <div class="in reveal">
+  <svg class="dress-art" viewBox="0 0 200 130" aria-hidden="true">
+   <g fill="rgba(226,180,90,.10)" stroke="#e2b45a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- шапан -->
+    <path d="M38 14 L50 32 L62 14 L78 21 L90 60 L77 64 L71 42 L72 124 L28 124 L29 42 L23 64 L10 60 L22 21 Z"/>
+    <path d="M50 32 V124" fill="none"/>
+    <path d="M38 14 L46 40 M62 14 L54 40" fill="none" stroke="#f29a4a"/>
+    <path d="M29 114 H71" fill="none"/>
+    <path d="M10 60 L23 64 M90 60 L77 64" fill="none" stroke="#f29a4a" stroke-width="3"/>
+    <!-- көйлек -->
+    <path d="M136 14 C140 20 152 20 156 14 L168 19 L172 58 L164 61 L160 34 L158 48 C157 52 158 54 160 56 L182 124 L110 124 L132 56 C134 54 135 52 134 48 L132 34 L128 61 L120 58 L124 19 Z"/>
+    <path d="M133 50 H159" fill="none" stroke="#f29a4a" stroke-width="3"/>
+    <path d="M114 112 H178" fill="none"/>
+   </g>
+   <!-- ою: қошқар мүйіз on hems and between -->
+   <g fill="none" stroke="#f6d892" stroke-width="1.6" stroke-linecap="round">
+    <path d="M36 122 c0-5 -5-6 -6-3 c-1 3 3 4 3 1 M36 122 c0-5 5-6 6-3 c1 3 -3 4 -3 1"/>
+    <path d="M64 122 c0-5 -5-6 -6-3 c-1 3 3 4 3 1 M64 122 c0-5 5-6 6-3 c1 3 -3 4 -3 1"/>
+    <path d="M132 122 c0-5 -5-6 -6-3 c-1 3 3 4 3 1 M132 122 c0-5 5-6 6-3 c1 3 -3 4 -3 1"/>
+    <path d="M146 122 c0-5 -5-6 -6-3 c-1 3 3 4 3 1 M146 122 c0-5 5-6 6-3 c1 3 -3 4 -3 1"/>
+    <path d="M160 122 c0-5 -5-6 -6-3 c-1 3 3 4 3 1 M160 122 c0-5 5-6 6-3 c1 3 -3 4 -3 1"/>
+   </g>
+   <g fill="none" stroke="#f29a4a" stroke-width="2.2" stroke-linecap="round" transform="translate(0 -34)">
+    <path d="M100 70 C100 58 90 54 86 60 C82 66 90 70 92 66 M100 70 C100 58 110 54 114 60 C118 66 110 70 108 66"/>
+   </g>
+  </svg>
+  <h2 style="margin-top:6px">Дресс-код:<br>жұп киім</h2>
+  <div class="divider"><i></i><span>✦</span><i></i></div>
+  <p class="body">Жұбыңызбен бір стильде, бір-біріңізге үйлесімді киініп келіңіздер!</p>
+  <div class="card dress">
+   <div class="row"><svg class="orn" viewBox="0 0 24 20" aria-hidden="true"><path d="M12 18 C12 10 6 7 4 10 C2 13 6 15 7 13 M12 18 C12 10 18 7 20 10 C22 13 18 15 17 13" fill="none" stroke="#e2b45a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="5" r="2" fill="#f29a4a"/></svg><span>Ұлттық нақышта ма, классика ма — <b>өздеріңіз таңдаңыз</b></span></div>
+   <div class="row"><svg class="orn" viewBox="0 0 24 20" aria-hidden="true"><path d="M12 18 C12 10 6 7 4 10 C2 13 6 15 7 13 M12 18 C12 10 18 7 20 10 C22 13 18 15 17 13" fill="none" stroke="#e2b45a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="5" r="2" fill="#f29a4a"/></svg><span>Ең бастысы — <b>жұп екеніңізді көрсететін бір ерекшелік</b> болсын</span></div>
+   <div class="row"><svg class="orn" viewBox="0 0 24 20" aria-hidden="true"><path d="M12 18 C12 10 6 7 4 10 C2 13 6 15 7 13 M12 18 C12 10 18 7 20 10 C22 13 18 15 17 13" fill="none" stroke="#e2b45a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="5" r="2" fill="#f29a4a"/></svg><span>Кеште <b>бәріміз бірге дауыс беріп</b>, ең үздік жұпты таңдаймыз</span></div>
+   <div class="row"><svg class="orn" viewBox="0 0 24 20" aria-hidden="true"><path d="M12 18 C12 10 6 7 4 10 C2 13 6 15 7 13 M12 18 C12 10 18 7 20 10 C22 13 18 15 17 13" fill="none" stroke="#e2b45a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="5" r="2" fill="#f29a4a"/></svg><span>Жеңімпаз жұпқа — <b>арнайы сыйлық!</b></span></div>
+  </div>
+ </div>
+</section>
+
+<!-- RSVP -->
+<section class="screen light" id="rsvp">
+ <div class="pat"></div><div class="frame"></div>
+ <div class="in reveal" id="rsvpForm">
+  <div style="font-size:38px">🗝️</div>
+  <h2 style="margin:6px 0 8px">Келесіз бе?<br>Жауабыңызды күтеміз!</h2>
+  <p class="body" style="font-size:14px">Келетініңізді алдын ала растауыңызды сұраймыз</p>
+  <form id="f" novalidate>
+   <label class="l" for="name">Аты-жөніңіз</label>
+   <input class="inp" id="name" name="name" autocomplete="name" placeholder="Мысалы: Айбек пен Айгерим" maxlength="100">
+   <label class="l">Келесіз бе?</label>
+   <div class="stack" role="radiogroup">
+    <label class="opt"><input type="radio" name="coming" id="yes" value="yes"><span>✅ Иә, міндетті түрде келеміз!</span></label>
+    <label class="opt"><input type="radio" name="coming" id="no" value="no"><span>Өкінішке қарай, келе алмаймыз</span></label>
+   </div>
+   <div id="countWrap" hidden>
+    <label class="l">Нешеуіңіз келесіздер?</label>
+    <div class="seg" role="radiogroup">
+     <label class="opt"><input type="radio" name="count" id="c1" value="1"><span>1 адам</span></label>
+     <label class="opt"><input type="radio" name="count" id="c2" value="2" checked><span>2 адам</span></label>
+    </div>
+   </div>
+   <div class="err" id="err" role="alert"></div>
+   <button class="btn block" id="send" type="submit" style="margin-top:6px">Жіберу</button>
+   <p class="codenote">🎁 Жауап бергеннен кейін <b>әр адамға жеке код</b> беріледі. Осы код арқылы кездесуде сыйлығыңызды аласыз!</p>
+  </form>
+ </div>
+</section>
+
+<!-- RESULT + FOOTER -->
+<section class="screen" id="final">
+ <div class="pat"></div><div class="frame"></div>
+ <svg class="corner tl"><use href="#crn"/></svg><svg class="corner tr"><use href="#crn"/></svg><svg class="corner bl"><use href="#crn"/></svg><svg class="corner br"><use href="#crn"/></svg>
+ <div class="in">
+  <div id="result" hidden style="width:100%;display:flex;flex-direction:column;align-items:center">
+   <div id="resYes" hidden>
+    <div style="font-size:36px">🎉</div>
+    <h2 style="margin:6px 0 6px;font-size:28px">Рақмет! Сіздерді асыға күтеміз!</h2>
+    <p class="body" style="font-size:14px;margin:0 auto">Алтын сандықтан сіздерге арналған жеке кодтар шықты:</p>
+    <div class="tickets" id="tickets"></div>
+    <p class="body" style="margin:18px auto 0;font-size:14.5px">Кездесуде осы кодты көрсетіп, Алтын сандықтан <span class="hl">тосын сыйлығыңызды</span> алыңыз 🎁</p>
+    <p class="small" style="margin-top:8px;color:var(--or2)">📸 Скриншот жасап қоюды ұмытпаңыз!</p>
+   </div>
+   <div id="resNo" hidden>
+    <div style="font-size:36px">🤍</div>
+    <h2 style="margin:6px 0 10px;font-size:28px">Рақмет, жауабыңыз қабылданды!</h2>
+    <p class="body" style="margin:0 auto">Өкінішті-ақ! Сіздерсіз дастарқанымыз толық болмайды. Келесі кездесуде міндетті түрде көрісейік!</p>
+   </div>
+   <div class="divider" style="margin-top:26px"><i></i><span>✦</span><i></i></div>
+  </div>
+  <svg width="120" height="40" id="finalHorn"><use href="#horn"/></svg>
+  <p class="quote" style="margin-top:14px">«Жүз теңгең болғанша,<br>жүз досың болсын»</p>
+  <p class="body" style="margin:14px auto 0" id="footWait">Сіздерді асыға күтеміз!</p>
+  <p class="small" style="margin-top:8px">Құрметпен,</p>
+  <p class="sign">Абылайхан мен Ләззат</p>
+ </div>
+</section>
+</main>
+
+<script>
+/* ===== SETTINGS ===== */
+var API_URL = "";             // Google Apps Script web app URL (ends with /exec)
+var YOUTUBE_ID = "";          // e.g. "dQw4w9WgXcQ" — paste the video id here
+var VIDEO_VERTICAL = true;
+var PHOTOS = ["https://i9.photo.2gis.com/photo-gallery/97085f54-4dd2-4923-842c-5bcb8d23a351.jpg", "https://i0.photo.2gis.com/photo-gallery/4338867e-4525-4f65-9a16-5df26dd093d4.jpg", "https://i9.photo.2gis.com/photo-gallery/ef0c403b-7e4b-4600-9ec0-b729f350211f.jpg", "https://i4.photo.2gis.com/photo-gallery/d3f09f18-fb92-4035-888d-4d9feaf6f990.jpg", "https://i3.photo.2gis.com/photo-gallery/ca077fe0-c51f-4fe5-9ad8-6c3ed0dee7f4.jpg"];              // e.g. ["photos/1.jpg","photos/2.jpg"] — venue photos for the carousel    // true for a phone (vertical) video, false for horizontal
+var EVENT_AT = new Date("2026-12-05T19:00:00+05:00");
+var NEW_YEAR = new Date("2027-01-01T00:00:00+05:00");
+/* ==================== */
+
+document.documentElement.classList.add("js");
+var hasBackend = !!API_URL;
+if (!hasBackend) { var dm = document.createElement("div"); dm.className = "demo"; dm.textContent = "Демо: жауаптар сақталмайды"; document.body.appendChild(dm); }
+
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+var deviceId = store("as_dev");
+if (!deviceId) { deviceId = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); store("as_dev", deviceId); }
+
+/* cover */
+var cover = document.getElementById("cover");
+document.body.classList.add("locked");
+document.getElementById("openBtn").addEventListener("click", function () {
+  document.getElementById("chest").classList.add("open");
+  initVideo();
+  setTimeout(function () { cover.classList.add("gone"); document.body.classList.remove("locked"); }, 1100);
+});
+
+/* reveal on scroll (content stays visible without JS/observer) */
+var reveals = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("pre"); ro.unobserve(e.target); } }); }, { threshold: .15 });
+  reveals.forEach(function (r, i) { if (i > 0) { r.classList.add("pre"); ro.observe(r); } });
+}
+
+/* countdown */
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+function tick() {
+  var now = new Date(), d = EVENT_AT - now;
+  if (d <= 0) { document.getElementById("cdLabel").textContent = "Кездесу басталды! 🎉"; d = 0; }
+  var s = Math.floor(d / 1000);
+  document.getElementById("cdD").textContent = pad(Math.floor(s / 86400));
+  document.getElementById("cdH").textContent = pad(Math.floor(s % 86400 / 3600));
+  document.getElementById("cdM").textContent = pad(Math.floor(s % 3600 / 60));
+  document.getElementById("cdS").textContent = pad(s % 60);
+  var ny = Math.max(0, Math.ceil((NEW_YEAR - now) / 86400000));
+  document.getElementById("ny").textContent = "🎄 Жаңа жылға дейін: " + ny + " күн";
+}
+tick(); setInterval(tick, 1000);
+
+/* video: YouTube player created on the chest tap, plays when scrolled into view */
+var player = null, playerReady = false, videoSeen = false;
+function initVideo() {
+  if (!YOUTUBE_ID || player) return;
+  var box = document.getElementById("vbox");
+  if (!VIDEO_VERTICAL) box.classList.add("wide");
+  document.getElementById("vph").hidden = true;
+  var holder = document.createElement("div"); holder.id = "ytp"; box.appendChild(holder);
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player("ytp", {
+      videoId: YOUTUBE_ID,
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: 1 },
+      events: { onReady: function () { playerReady = true; if (videoSeen) playVideo(); } }
+    });
+  };
+  var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+}
+function playVideo() {
+  if (!playerReady) return;
+  player.unMute(); player.playVideo();
+  setTimeout(function () {
+    if (player.getPlayerState && player.getPlayerState() !== 1) {
+      player.mute(); player.playVideo();
+      if (!document.getElementById("unmute")) {
+        var b = document.createElement("button"); b.id = "unmute"; b.className = "btn"; b.type = "button"; b.textContent = "🔊 Дыбысты қосу";
+        b.onclick = function () { player.unMute(); player.setVolume(100); b.remove(); };
+        document.getElementById("vbox").appendChild(b);
+      }
+    }
+  }, 1200);
+}
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      videoSeen = e.isIntersecting;
+      if (!playerReady) return;
+      if (e.isIntersecting) playVideo(); else if (player.pauseVideo) player.pauseVideo();
+    });
+  }, { threshold: .55 }).observe(document.getElementById("vbox"));
+}
+
+
+/* carousel: venue photos (falls back to the drawn map when there are none) */
+(function () {
+  var list = PHOTOS.slice(), demo = !list.length && !hasBackend;
+  if (!list.length && !demo) return;
+  if (demo) list = [null, null, null, null];
+  var car = document.getElementById("car"), track = document.getElementById("carTrack"), dots = document.getElementById("carDots");
+  car.hidden = false; document.getElementById("mapPic").hidden = true;
+  list.forEach(function (src, i) {
+    var sl = document.createElement("div"); sl.className = "car-slide";
+    if (src) { var im = document.createElement("img"); im.src = src; im.alt = "Saba мейрамханасы, сурет " + (i + 1); im.loading = "lazy"; im.referrerPolicy = "no-referrer"; sl.appendChild(im); }
+    else { var ph = document.createElement("div"); ph.className = "ph"; var b = document.createElement("b"); b.textContent = "📷"; var t = document.createElement("span"); t.textContent = "Сурет " + (i + 1); ph.append(b, t); sl.appendChild(ph); }
+    track.appendChild(sl); dots.appendChild(document.createElement("i"));
+  });
+  function cur() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function go(n) { n = (n + list.length) % list.length; track.scrollTo({ left: n * track.clientWidth, behavior: "smooth" }); }
+  function mark() { var c = cur(); [].forEach.call(dots.children, function (d, i) { d.className = i === c ? "on" : ""; }); }
+  track.addEventListener("scroll", function () { requestAnimationFrame(mark); }); mark();
+  document.getElementById("carPrev").onclick = function () { go(cur() - 1); stop(); };
+  document.getElementById("carNext").onclick = function () { go(cur() + 1); stop(); };
+  track.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { go(cur() - 1); stop(); } if (e.key === "ArrowRight") { go(cur() + 1); stop(); } });
+  track.addEventListener("touchstart", stop, { passive: true });
+  var auto = setInterval(function () { go(cur() + 1); }, 3500);
+  function stop() { clearInterval(auto); }
+})();
+
+/* RSVP */
+var f = document.getElementById("f"), err = document.getElementById("err"), send = document.getElementById("send");
+document.getElementById("yes").addEventListener("change", function () { document.getElementById("countWrap").hidden = false; });
+document.getElementById("no").addEventListener("change", function () { document.getElementById("countWrap").hidden = true; });
+
+function showResult(r, scroll) {
+  document.getElementById("rsvp").hidden = true;
+  document.getElementById("result").hidden = false;
+  if (r.coming) {
+    var t = document.getElementById("tickets"); t.textContent = "";
+    r.numbers.forEach(function (n) {
+      var el = document.createElement("div"); el.className = "ticket";
+      var a = document.createElement("div"); a.style.fontSize = "22px"; a.textContent = "🪙";
+      var k = document.createElement("div"); k.className = "k"; k.textContent = "СЫЙЛЫҚ КОДЫ";
+      var nn = document.createElement("div"); nn.className = "n"; nn.textContent = "№" + pad(n);
+      var d = document.createElement("div"); d.className = "d"; d.textContent = "«Алтын сандық» · 05.12";
+      el.append(a, k, nn, d); t.appendChild(el);
+    });
+    document.getElementById("resYes").hidden = false; document.getElementById("footWait").hidden = true;
+  } else {
+    document.getElementById("resNo").hidden = false;
+  }
+  if (scroll) document.getElementById("final").scrollIntoView({ behavior: "smooth" });
+}
+
+var saved = store("as_result");
+if (saved) { try { showResult(JSON.parse(saved), false); } catch (e) {} }
+
+f.addEventListener("submit", function (e) {
+  e.preventDefault(); err.textContent = "";
+  var name = document.getElementById("name").value.trim();
+  var c = f.querySelector("input[name=coming]:checked");
+  if (!name) { err.textContent = "Аты-жөніңізді жазыңыз"; document.getElementById("name").focus(); return; }
+  if (!c) { err.textContent = "Келетініңізді не келмейтініңізді таңдаңыз"; return; }
+  var coming = c.value === "yes";
+  var count = coming ? +(f.querySelector("input[name=count]:checked") || { value: 1 }).value : 0;
+  var payload = { name: name, coming: coming, count: count, deviceId: deviceId };
+  send.disabled = true; send.textContent = "Жіберілуде…";
+  function done(r) {
+    send.disabled = false; send.textContent = "Жіберу";
+    if (!r || !r.ok) { err.textContent = "Қате шықты. Қайта көріңіз."; return; }
+    store("as_result", JSON.stringify(r)); showResult(r, true);
+  }
+  function fail() { send.disabled = false; send.textContent = "Жіберу"; err.textContent = "Байланыс жоқ. Интернетті тексеріп, қайта жіберіңіз."; }
+  if (hasBackend) {
+    fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); }).then(done).catch(fail);
+  } else {
+    setTimeout(function () { var base = 6; done({ ok: true, coming: coming, numbers: coming ? (count === 2 ? [base + 1, base + 2] : [base + 1]) : [] }); }, 600);
+  }
+});
+</script>
+
+</body></html>
