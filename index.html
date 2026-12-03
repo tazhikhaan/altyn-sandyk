@@ -148,6 +148,7 @@ textarea.inp{min-height:70px;resize:vertical}
 @keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
 .ticket .k{font-size:10px;font-weight:700;letter-spacing:1px;color:#8a3c12;margin-top:2px}
 .ticket .n{font-family:var(--display);font-size:50px;font-weight:700;color:var(--or);line-height:1;margin-top:8px;padding-top:8px;border-top:1px dashed #d9b38c}
+.ticket .w{font-weight:700;font-size:14px;color:#8a3c12;margin-top:6px;min-height:1em;overflow-wrap:anywhere}
 .ticket .d{font-size:9.5px;color:var(--muted);margin-top:4px}
 .sign{font-family:var(--display);font-size:28px;font-weight:700;color:var(--gold2)}
 .quote{font-family:var(--display);font-style:italic;font-size:21px;color:#fbe3c0;line-height:1.35}
@@ -325,8 +326,8 @@ textarea.inp{min-height:70px;resize:vertical}
   <h2 style="margin:6px 0 8px">Келесіз бе?<br>Жауабыңызды күтеміз!</h2>
   <p class="body" style="font-size:14px">Келетініңізді алдын ала растауыңызды сұраймыз</p>
   <form id="f" novalidate>
-   <label class="l" for="name">Аты-жөніңіз</label>
-   <input class="inp" id="name" name="name" autocomplete="name" placeholder="Мысалы: Айбек пен Айгерим" maxlength="100">
+   <label class="l" for="name">Сіздің атыңыз</label>
+   <input class="inp" id="name" name="name" autocomplete="name" placeholder="Мысалы: Айбек" maxlength="60">
    <label class="l">Келесіз бе?</label>
    <div class="stack" role="radiogroup">
     <label class="opt"><input type="radio" name="coming" id="yes" value="yes"><span>✅ Иә, міндетті түрде келеміз!</span></label>
@@ -337,6 +338,10 @@ textarea.inp{min-height:70px;resize:vertical}
     <div class="seg" role="radiogroup">
      <label class="opt"><input type="radio" name="count" id="c1" value="1"><span>1 адам</span></label>
      <label class="opt"><input type="radio" name="count" id="c2" value="2" checked><span>2 адам</span></label>
+    </div>
+    <div id="name2Wrap">
+     <label class="l" for="name2">Жұбыңыздың аты</label>
+     <input class="inp" id="name2" name="name2" placeholder="Мысалы: Айгерим" maxlength="60">
     </div>
    </div>
    <div class="err" id="err" role="alert"></div>
@@ -355,7 +360,7 @@ textarea.inp{min-height:70px;resize:vertical}
    <div id="resYes" hidden>
     <div style="font-size:36px">🎉</div>
     <h2 style="margin:6px 0 6px;font-size:28px">Рақмет! Сіздерді асыға күтеміз!</h2>
-    <p class="body" style="font-size:14px;margin:0 auto">Алтын сандықтан сіздерге арналған жеке кодтар шықты:</p>
+    <p class="body" style="font-size:14px;margin:0 auto">Алтын сандықтан әрқайсыңызға жеке код шықты:</p>
     <div class="tickets" id="tickets"></div>
     <p class="body" style="margin:18px auto 0;font-size:14.5px">Кездесуде осы кодты көрсетіп, Алтын сандықтан <span class="hl">тосын сыйлығыңызды</span> алыңыз 🎁</p>
     <p class="small" style="margin-top:8px;color:var(--or2)">📸 Скриншот жасап қоюды ұмытпаңыз!</p>
@@ -519,19 +524,23 @@ if ("IntersectionObserver" in window) {
 var f = document.getElementById("f"), err = document.getElementById("err"), send = document.getElementById("send");
 document.getElementById("yes").addEventListener("change", function () { document.getElementById("countWrap").hidden = false; });
 document.getElementById("no").addEventListener("change", function () { document.getElementById("countWrap").hidden = true; });
+document.getElementById("c1").addEventListener("change", function () { document.getElementById("name2Wrap").hidden = true; });
+document.getElementById("c2").addEventListener("change", function () { document.getElementById("name2Wrap").hidden = false; });
 
 function showResult(r, scroll) {
   document.getElementById("rsvp").hidden = true;
   document.getElementById("result").hidden = false;
   if (r.coming) {
     var t = document.getElementById("tickets"); t.textContent = "";
-    r.numbers.forEach(function (n) {
+    var who = r.names || [];
+    r.numbers.forEach(function (n, i) {
       var el = document.createElement("div"); el.className = "ticket";
       var a = document.createElement("div"); a.style.fontSize = "22px"; a.textContent = "🪙";
       var k = document.createElement("div"); k.className = "k"; k.textContent = "СЫЙЛЫҚ КОДЫ";
       var nn = document.createElement("div"); nn.className = "n"; nn.textContent = "№" + pad(n);
+      var w = document.createElement("div"); w.className = "w"; w.textContent = who[i] || "";
       var d = document.createElement("div"); d.className = "d"; d.textContent = "«Алтын сандық» · 05.12";
-      el.append(a, k, nn, d); t.appendChild(el);
+      el.append(a, k, nn, w, d); t.appendChild(el);
     });
     document.getElementById("resYes").hidden = false; document.getElementById("footWait").hidden = true;
   } else {
@@ -547,11 +556,13 @@ f.addEventListener("submit", function (e) {
   e.preventDefault(); err.textContent = "";
   var name = document.getElementById("name").value.trim();
   var c = f.querySelector("input[name=coming]:checked");
-  if (!name) { err.textContent = "Аты-жөніңізді жазыңыз"; document.getElementById("name").focus(); return; }
+  if (!name) { err.textContent = "Атыңызды жазыңыз"; document.getElementById("name").focus(); return; }
   if (!c) { err.textContent = "Келетініңізді не келмейтініңізді таңдаңыз"; return; }
   var coming = c.value === "yes";
   var count = coming ? +(f.querySelector("input[name=count]:checked") || { value: 1 }).value : 0;
-  var payload = { name: name, coming: coming, count: count, deviceId: deviceId };
+  var name2 = count === 2 ? document.getElementById("name2").value.trim() : "";
+  if (count === 2 && !name2) { err.textContent = "Жұбыңыздың атын жазыңыз"; document.getElementById("name2").focus(); return; }
+  var payload = { name: name, name2: name2, coming: coming, count: count, deviceId: deviceId };
   send.disabled = true; send.textContent = "Жіберілуде…";
   function done(r) {
     send.disabled = false; send.textContent = "Жіберу";
@@ -563,7 +574,7 @@ f.addEventListener("submit", function (e) {
     fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json(); }).then(done).catch(fail);
   } else {
-    setTimeout(function () { var base = 6; done({ ok: true, coming: coming, numbers: coming ? (count === 2 ? [base + 1, base + 2] : [base + 1]) : [] }); }, 600);
+    setTimeout(function () { var base = 6; done({ ok: true, coming: coming, numbers: coming ? (count === 2 ? [base + 1, base + 5] : [base + 1]) : [], names: count === 2 ? [name, name2] : [name] }); }, 600);
   }
 });
 </script>
