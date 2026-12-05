@@ -71,7 +71,9 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
 .seg button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .seg button.on{background:linear-gradient(180deg,#f6b35f,var(--or) 60%,#c9601f);color:#fff;box-shadow:0 4px 14px rgba(224,120,44,.45)}
 
-.stage{position:relative;width:260px;height:300px;margin-top:22px;flex-shrink:0}
+.stage{position:relative;width:min(330px,88vw);height:min(330px,88vw);margin-top:14px;flex-shrink:0}
+.stage .chest{left:4%;width:92%;height:76%}
+.stage .env{bottom:34%}
 .rays{position:absolute;left:50%;top:58%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;pointer-events:none;opacity:.35;transition:opacity .8s;
   background:repeating-conic-gradient(from 0deg,rgba(255,214,140,.55) 0deg 6deg,transparent 6deg 18deg);
   -webkit-mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.6) 30%,transparent 62%);mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.6) 30%,transparent 62%);animation:spin 40s linear infinite}
@@ -96,11 +98,13 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
 .env::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 49%,rgba(180,110,40,.45) 50%,transparent 51%),linear-gradient(205deg,transparent 49%,rgba(180,110,40,.45) 50%,transparent 51%);background-size:50% 100%;background-repeat:no-repeat;background-position:left,right}
 .env::after{content:"";position:absolute;left:50%;top:42%;width:16%;aspect-ratio:1;margin-left:-8%;border-radius:50%;background:radial-gradient(circle,#e0782c,#a8461a)}
 .stage.open .env{animation:rise 1s cubic-bezier(.2,.9,.3,1.2) .35s forwards}
-@keyframes rise{0%{opacity:0;transform:translateY(40px) scale(.7)}30%{opacity:1}100%{opacity:1;transform:translateY(-258%) scale(1.15) rotate(-4deg)}}
+@keyframes rise{0%{opacity:0;transform:translateY(40px) scale(.7)}30%{opacity:1}100%{opacity:1;transform:translateY(-190%) scale(1.15) rotate(-4deg)}}
 .hint{margin-top:16px;font-family:var(--display);font-style:italic;font-size:20px;line-height:1.45;color:#fbe3c0;min-height:58px}
 .count{margin-top:8px;font-size:12px;letter-spacing:1px;color:rgba(246,216,146,.75)}
 .left{display:contents}
-.stage{order:1}.hint{order:2}.count{order:3}.reset{order:4}
+.stage{order:1}.hint{order:2}.count{order:3}.sign{order:4}.reset{order:5}
+.sign{margin-top:18px;display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:24px;color:var(--gold2);text-shadow:0 0 14px rgba(242,154,74,.4)}
+.sign i{display:block;width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.sign i:last-child{transform:scaleX(-1)}
 .reset{margin-top:auto;padding-top:26px;font-size:12px;color:rgba(246,216,146,.55);text-decoration:underline}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 30px;border-radius:40px;font-weight:700;font-size:15px;
@@ -147,21 +151,22 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
   main{max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4vh 7vw 2.5vh;height:100vh;min-height:0}
   .tb{display:none}
   .left{display:contents}
-  .stage{order:1}.hint{order:2}.count{order:3}.keys{order:4}.reset{order:5}
+  .stage{order:1}.hint{order:2}.count{order:3}.sign{order:4}
   .sub{font-size:2vh;letter-spacing:.8vh}
   .horn{width:17vh!important;height:5vh!important;margin:1vh 0 0!important}
-  .title{font-size:10.5vh;letter-spacing:.8vh;white-space:nowrap;margin-top:0}
+  .title{font-size:10vh;letter-spacing:.8vh;white-space:nowrap;margin-top:0}
   .seg{max-width:none;width:60vh;margin-top:1.5vh;padding:.5vh}
   .seg button{font-size:2.3vh;padding:1.4vh 1vh}
-  .stage{width:64vh;height:54vh;margin:0;flex-shrink:1}
-  .stage .chest{left:10%;width:80%;height:80%}
-  .stage .env{bottom:30%}
+  .stage{width:78vh;height:58vh;margin:0;flex-shrink:1}
+  .stage .chest{left:5%;width:90%;height:94%}
+  .stage .env{bottom:40%}
   .stage.open .env{animation-name:riseTv}
   @keyframes riseTv{0%{opacity:0;transform:translateY(40px) scale(.7)}30%{opacity:1}100%{opacity:1;transform:translateY(-150%) scale(1.1) rotate(-4deg)}}
   .hint{font-size:3.4vh;margin-top:1.4vh;min-height:0}
   .count{font-size:1.9vh;margin-top:.8vh}
-  .keys{display:block;margin-top:.8vh;font-size:1.5vh;color:rgba(246,216,146,.5);letter-spacing:.5px}
-  .reset{margin-top:auto;padding-top:.8vh;font-size:1.4vh}
+  .keys{display:block;position:fixed;left:3.5vw;bottom:3.2vh;font-size:1.5vh;color:rgba(246,216,146,.45);letter-spacing:.5px;z-index:3}
+  .reset{position:fixed;right:3.5vw;bottom:3vh;padding:0;font-size:1.4vh;z-index:3}
+  .sign{margin-top:1.2vh;font-size:3.6vh;gap:1.6vh}.sign i{width:7vh}
   .hint{margin-top:.6vh!important}
   .ov{padding:4vh}
   .card{max-width:min(72vw,130vh);padding:6vh 6vw 5vh;border-radius:1.4vh;box-shadow:0 3vh 9vh rgba(0,0,0,.55),0 0 0 1vh rgba(226,180,90,.35)}
@@ -227,6 +232,7 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
   </svg>
  </div>
 
+ <div class="sign"><i></i>Абылайхан мен Ләззат<i></i></div>
  <button class="reset" id="reset" type="button">Тапсырмаларды басынан бастау</button>
 </main>
 
