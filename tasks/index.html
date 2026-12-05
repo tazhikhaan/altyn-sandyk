@@ -62,17 +62,18 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .corner.tl{top:6px;left:6px}.corner.tr{top:6px;right:6px;transform:scaleX(-1)}
 .corner.bl{bottom:6px;left:6px;transform:scaleY(-1)}.corner.br{bottom:6px;right:6px;transform:scale(-1,-1)}
 
-main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh;padding:44px 30px 40px;display:flex;flex-direction:column;align-items:center;text-align:center}
+main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh;padding:70px 30px 40px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .sub{font-size:11.5px;letter-spacing:4px;text-transform:uppercase;color:var(--or2);font-weight:600}
 .title{font-family:var(--display);font-weight:700;font-size:clamp(34px,11vw,46px);line-height:1.05;letter-spacing:3px;color:var(--gold2);margin-top:6px;
   text-shadow:0 2px 0 #7a3a10,0 0 24px rgba(242,154,74,.45)}
 
 .seg{display:flex;margin-top:22px;padding:4px;border-radius:40px;border:1.5px solid var(--gold);background:rgba(0,0,0,.25);width:100%;max-width:320px}
-.seg button{flex:1;padding:11px 6px;border-radius:30px;font-weight:700;font-size:14px;color:var(--gold2);transition:background .25s,color .25s}
+.seg button{flex:1;white-space:nowrap;padding:11px 6px;border-radius:30px;font-weight:700;font-size:14px;color:var(--gold2);transition:background .25s,color .25s}
+.seg button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .seg button.on{background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;box-shadow:0 4px 14px rgba(224,120,44,.45)}
 
 .stage{position:relative;width:260px;height:300px;margin-top:22px;flex-shrink:0}
-.chest{position:absolute;left:25px;bottom:0;width:210px;height:190px;filter:drop-shadow(0 0 30px rgba(242,154,74,.55));overflow:visible;cursor:pointer;z-index:3}
+.chest{position:absolute;left:9.6%;bottom:0;width:80.8%;height:63.3%;filter:drop-shadow(0 0 30px rgba(242,154,74,.55));overflow:visible;cursor:pointer;z-index:3}
 .chest .lid{transform-origin:105px 80px;transform-box:view-box;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
 .stage.open .chest .lid{transform:translateY(-22px) rotate(-18deg)}
 .chest .burst{opacity:0;transition:opacity .6s ease .15s}
@@ -84,14 +85,16 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
 .sparkle:nth-child(2){animation-delay:.6s}.sparkle:nth-child(3){animation-delay:1.2s}.sparkle:nth-child(4){animation-delay:1.8s}
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
 /* small letter that rises from the chest */
-.env{position:absolute;left:80px;bottom:70px;width:100px;height:66px;border-radius:5px;z-index:2;opacity:0;
+.env{position:absolute;left:30.8%;bottom:23.3%;width:38.5%;height:22%;border-radius:5px;z-index:2;opacity:0;
   background:linear-gradient(180deg,#fff7e6,#f3dfb8);border:1.5px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.35);transform:translateY(40px) scale(.7)}
 .env::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 49%,rgba(180,110,40,.45) 50%,transparent 51%),linear-gradient(205deg,transparent 49%,rgba(180,110,40,.45) 50%,transparent 51%);background-size:50% 100%;background-repeat:no-repeat;background-position:left,right}
-.env::after{content:"";position:absolute;left:50%;top:30px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle,#e0782c,#a8461a)}
+.env::after{content:"";position:absolute;left:50%;top:42%;width:16%;aspect-ratio:1;margin-left:-8%;border-radius:50%;background:radial-gradient(circle,#e0782c,#a8461a)}
 .stage.open .env{animation:rise 1s cubic-bezier(.2,.9,.3,1.2) .35s forwards}
-@keyframes rise{0%{opacity:0;transform:translateY(40px) scale(.7)}30%{opacity:1}100%{opacity:1;transform:translateY(-170px) scale(1.15) rotate(-4deg)}}
+@keyframes rise{0%{opacity:0;transform:translateY(40px) scale(.7)}30%{opacity:1}100%{opacity:1;transform:translateY(-258%) scale(1.15) rotate(-4deg)}}
 .hint{margin-top:16px;font-family:var(--display);font-style:italic;font-size:20px;line-height:1.45;color:#fbe3c0;min-height:58px}
 .count{margin-top:8px;font-size:12px;letter-spacing:1px;color:rgba(246,216,146,.75)}
+.left{display:contents}
+.stage{order:1}.hint{order:2}.count{order:3}.reset{order:4}
 .reset{margin-top:auto;padding-top:26px;font-size:12px;color:rgba(246,216,146,.55);text-decoration:underline}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 30px;border-radius:40px;font-weight:700;font-size:15px;
@@ -115,6 +118,40 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
 .card .row{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .confetti{position:fixed;top:-12px;width:8px;height:12px;z-index:30;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* ---------- TV / big landscape screen ---------- */
+.snd{position:fixed;top:22px;right:24px;z-index:5;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(226,180,90,.6);font-size:18px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25)}
+.fs{position:fixed;top:22px;right:78px;z-index:5;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(226,180,90,.6);color:var(--gold2);font-size:20px;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.25)}
+.keys{display:none}
+@media (orientation:landscape) and (min-width:900px){
+  .fs{display:flex;top:3.5vh;right:calc(4vw + 7vh);width:5.5vh;height:5.5vh;font-size:2.6vh}
+  .snd{top:3.5vh;right:4vw;width:5.5vh;height:5.5vh;font-size:2.6vh}
+  .frame{inset:1.4vh}.corner{width:7vh;height:7vh}
+  .corner.tl,.corner.tr{top:.8vh}.corner.bl,.corner.br{bottom:.8vh}.corner.tl,.corner.bl{left:.8vh}.corner.tr,.corner.br{right:.8vh}
+  main{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;align-items:center;column-gap:4vw;padding:6vh 7vw 4vh;height:100vh;min-height:0}
+  .left{display:flex;flex-direction:column;align-items:center}
+  .stage,.hint,.count,.reset{order:0}
+  .sub{font-size:2vh;letter-spacing:.8vh}
+  .horn{width:20vh!important;height:6vh!important}
+  .title{font-size:12vh;letter-spacing:.6vh}
+  .seg{max-width:none;width:66vh;margin-top:4.5vh;padding:.6vh}
+  .seg button{font-size:2.4vh;padding:1.7vh 1vh}
+  .hint{font-size:3.6vh;margin-top:4vh;min-height:0}
+  .count{font-size:2vh;margin-top:1.4vh}
+  .keys{display:block;margin-top:3vh;font-size:1.6vh;color:rgba(246,216,146,.5);letter-spacing:.5px}
+  .stage{width:66vh;height:78vh;margin:0;justify-self:center}
+  .reset{grid-column:1 / -1;padding-top:0;font-size:1.5vh}
+  .ov{padding:4vh}
+  .card{max-width:min(72vw,130vh);padding:6vh 6vw 5vh;border-radius:1.4vh;box-shadow:0 3vh 9vh rgba(0,0,0,.55),0 0 0 1vh rgba(226,180,90,.35)}
+  .card::before{inset:1.2vh}
+  .card .lbl{font-size:2.2vh;letter-spacing:.9vh}
+  .card .no{font-size:11vh;margin:1.2vh 0 .6vh}
+  .card .orn{width:22vh;height:6.5vh;margin:.6vh auto 2.4vh}
+  .card .txt{font-size:5vh;line-height:1.4}
+  .card .who{font-size:3.6vh;margin-top:3vh}
+  .card .row{flex-direction:row;justify-content:center;gap:2vw;margin-top:4.5vh}
+  .btn{font-size:2.6vh;padding:2vh 4.5vh;border-radius:6vh}
+  .confetti{width:1.2vh;height:1.8vh}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.stage.open .env{opacity:1}}
 </style>
 </head>
@@ -128,13 +165,20 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
 <svg class="corner tl"><use href="#crn"/></svg><svg class="corner tr"><use href="#crn"/></svg><svg class="corner bl"><use href="#crn"/></svg><svg class="corner br"><use href="#crn"/></svg>
 
 <main>
+ <button class="snd" id="snd" type="button" title="Дыбыс" aria-label="Дыбыс">🔊</button>
+ <button class="fs" id="fs" type="button" title="Толық экран" aria-label="Толық экран">⛶</button>
+ <div class="left">
  <div class="sub">Сыйлық үшін тапсырма</div>
- <svg width="120" height="36" style="margin:10px 0 2px;color:#e2b45a"><use href="#horn"/></svg>
+ <svg class="horn" width="120" height="36" style="margin:10px 0 2px;color:#e2b45a"><use href="#horn"/></svg>
  <div class="title">«АЛТЫН<br>САНДЫҚ»</div>
 
  <div class="seg" role="tablist">
   <button type="button" data-g="men" class="on">🤵 Ер азаматтар</button>
   <button type="button" data-g="women">👗 Ару ханымдар</button>
+ </div>
+ <p class="hint" id="hint">Сандықты бас та,<br>өз тапсырмаңды ал! 🗝️</p>
+ <div class="count" id="count"></div>
+ <div class="keys">◀ ▶ — Ер / Әйел &nbsp;·&nbsp; OK / Enter — сандықты ашу</div>
  </div>
 
  <div class="stage" id="stage">
@@ -157,8 +201,6 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
   </svg>
  </div>
 
- <p class="hint" id="hint">Сандықты бас та,<br>өз тапсырмаңды ал! 🗝️</p>
- <div class="count" id="count"></div>
  <button class="reset" id="reset" type="button">Тапсырмаларды басынан бастау</button>
 </main>
 
@@ -182,6 +224,44 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
   let g = "men", busy = false;
   const stage = document.getElementById("stage"), ov = document.getElementById("ov");
   const $ = id => document.getElementById(id);
+
+  /* ---------- дыбыстар (Web Audio, файлсыз) ---------- */
+  let AC = null, muted = false;
+  try { muted = localStorage.getItem("altyn-mute") === "1"; } catch(e){}
+  function ac(){ if (!AC){ const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } if (AC && AC.state === "suspended") AC.resume(); return AC; }
+  function tone(f, t0, dur, type, vol){
+    const a = ac(); if (!a || muted) return;
+    const o = a.createOscillator(), gn = a.createGain(), t = a.currentTime + t0;
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
+    gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol || .2, t + .015);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(gn).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+  }
+  function noise(t0, dur, vol, from, to){
+    const a = ac(); if (!a || muted) return;
+    const n = a.sampleRate * dur, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), gn = a.createGain(), t = a.currentTime + t0;
+    src.buffer = buf; f.type = "bandpass"; f.Q.value = 4;
+    f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + dur);
+    gn.gain.value = vol; src.connect(f).connect(gn).connect(a.destination); src.start(t);
+  }
+  const SFX = {
+    click(){ tone(880, 0, .08, "triangle", .15); tone(1320, .04, .08, "triangle", .1); },
+    open(){
+      noise(0, .5, .5, 300, 1200);                       // қақпақтың сықырлауы
+      tone(110, 0, .35, "sine", .35);                    // тарс
+      [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .25 + i * .09, .5, "triangle", .16)); // сиқырлы арпеджио
+      [2093, 2637, 3136, 2349, 2794].forEach((f, i) => tone(f, .55 + i * .07, .4, "sine", .05)); // жылтыр
+    },
+    reveal(){
+      [[523,659,784],[587,740,880],[784,988,1175,1568]].forEach((ch, i) =>
+        ch.forEach(f => tone(f, i * .16, i === 2 ? 1.2 : .18, "sawtooth", .045)));   // фанфара
+      [0,1,2,3,4,5,6,7].forEach(i => tone(1800 + Math.random() * 1800, .5 + i * .06, .25, "sine", .05));
+    },
+    close(){ tone(660, 0, .1, "triangle", .12); tone(440, .07, .14, "triangle", .1); }
+  };
+  function sndIcon(){ $("snd").textContent = muted ? "🔇" : "🔊"; }
 
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
   function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
@@ -210,16 +290,16 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
   function open(){
     if (busy) return; busy = true;
     const i = pick();
-    stage.classList.add("open");
+    stage.classList.add("open"); SFX.open();
     if (navigator.vibrate) navigator.vibrate(30);
     setTimeout(() => {
       $("no").textContent = "№" + (i + 1);
       $("txt").textContent = TASKS[g][i];
-      ov.classList.add("show"); confetti(); count();
+      ov.classList.add("show"); confetti(); count(); SFX.reveal();
     }, 1250);
   }
   function close(){
-    ov.classList.remove("show"); stage.classList.remove("open");
+    ov.classList.remove("show"); stage.classList.remove("open"); SFX.close();
     setTimeout(() => { busy = false; }, 450);
   }
   $("chest").addEventListener("click", open);
@@ -230,8 +310,30 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
   document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
     if (busy) return;
     document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b));
-    g = b.dataset.g; count();
+    g = b.dataset.g; count(); SFX.click();
   }));
+  function setG(n){
+    if (busy || g === n) return; g = n; SFX.click();
+    document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x.dataset.g === g)); count();
+  }
+  // TV remote / keyboard
+  document.addEventListener("keydown", e => {
+    const k = e.key, showing = ov.classList.contains("show");
+    if (showing){
+      if (k === "Escape" || k === "Backspace" || k === "GoBack"){ e.preventDefault(); close(); }
+      else if (k === "Enter" || k === " " ){ e.preventDefault(); close(); setTimeout(open, 600); }
+      return;
+    }
+    if (k === "ArrowLeft"){ e.preventDefault(); setG("men"); }
+    else if (k === "ArrowRight"){ e.preventDefault(); setG("women"); }
+    else if ((k === "Enter" || k === " ") && !(e.target.closest && e.target.closest("button"))){ e.preventDefault(); open(); }
+  });
+  $("snd").addEventListener("click", () => { muted = !muted; try{ localStorage.setItem("altyn-mute", muted ? "1" : "0"); }catch(e){} sndIcon(); if (!muted) SFX.click(); });
+  sndIcon();
+  $("fs").addEventListener("click", () => {
+    const d = document.documentElement;
+    if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen().catch(()=>{});
+  });
   $("reset").addEventListener("click", () => { const s = load(); s[g] = []; save(s); count(); });
   count();
 })();
