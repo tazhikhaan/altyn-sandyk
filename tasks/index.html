@@ -147,19 +147,25 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
   .snd{top:3.5vh;right:4vw;width:5.5vh;height:5.5vh;font-size:2.6vh}
   .frame{inset:1.4vh}.corner{width:7vh;height:7vh}
   .corner.tl,.corner.tr{top:.8vh}.corner.bl,.corner.br{bottom:.8vh}.corner.tl,.corner.bl{left:.8vh}.corner.tr,.corner.br{right:.8vh}
-  main{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;align-items:center;column-gap:4vw;padding:6vh 7vw 4vh;height:100vh;min-height:0}
-  .left{display:flex;flex-direction:column;align-items:center}
-  .stage,.hint,.count,.reset{order:0}
+  main{max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4vh 7vw 2.5vh;height:100vh;min-height:0}
+  .tb{display:none}
+  .left{display:contents}
+  .stage{order:1}.hint{order:2}.count{order:3}.keys{order:4}.reset{order:5}
   .sub{font-size:2vh;letter-spacing:.8vh}
-  .horn{width:20vh!important;height:6vh!important}
-  .title{font-size:12vh;letter-spacing:.6vh}
-  .seg{max-width:none;width:66vh;margin-top:4.5vh;padding:.6vh}
-  .seg button{font-size:2.4vh;padding:1.7vh 1vh}
-  .hint{font-size:3.6vh;margin-top:4vh;min-height:0}
-  .count{font-size:2vh;margin-top:1.4vh}
-  .keys{display:block;margin-top:3vh;font-size:1.6vh;color:rgba(246,216,146,.5);letter-spacing:.5px}
-  .stage{width:66vh;height:78vh;margin:0;justify-self:center}
-  .reset{grid-column:1 / -1;padding-top:0;font-size:1.5vh}
+  .horn{width:17vh!important;height:5vh!important;margin:1vh 0 0!important}
+  .title{font-size:10.5vh;letter-spacing:.8vh;white-space:nowrap;margin-top:0}
+  .seg{max-width:none;width:60vh;margin-top:1.5vh;padding:.5vh}
+  .seg button{font-size:2.3vh;padding:1.4vh 1vh}
+  .stage{width:64vh;height:54vh;margin:0;flex-shrink:1}
+  .stage .chest{left:10%;width:80%;height:80%}
+  .stage .env{bottom:30%}
+  .stage.open .env{animation-name:riseTv}
+  @keyframes riseTv{0%{opacity:0;transform:translateY(40px) scale(.7)}30%{opacity:1}100%{opacity:1;transform:translateY(-150%) scale(1.1) rotate(-4deg)}}
+  .hint{font-size:3.4vh;margin-top:1.4vh;min-height:0}
+  .count{font-size:1.9vh;margin-top:.8vh}
+  .keys{display:block;margin-top:.8vh;font-size:1.5vh;color:rgba(246,216,146,.5);letter-spacing:.5px}
+  .reset{margin-top:auto;padding-top:.8vh;font-size:1.4vh}
+  .hint{margin-top:.6vh!important}
   .ov{padding:4vh}
   .card{max-width:min(72vw,130vh);padding:6vh 6vw 5vh;border-radius:1.4vh;box-shadow:0 3vh 9vh rgba(0,0,0,.55),0 0 0 1vh rgba(226,180,90,.35)}
   .card::before{inset:1.2vh}
@@ -192,13 +198,13 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
  <div class="left">
  <div class="sub">Сыйлық үшін тапсырма</div>
  <svg class="horn" width="120" height="36" style="margin:10px 0 2px;color:#e2b45a"><use href="#horn"/></svg>
- <div class="title">«АЛТЫН<br>САНДЫҚ»</div>
+ <div class="title">«АЛТЫН<br class="tb"> САНДЫҚ»</div>
 
  <div class="seg" role="tablist">
   <button type="button" data-g="men" class="on">🤵 Ер азаматтар</button>
   <button type="button" data-g="women">👗 Ару ханымдар</button>
  </div>
- <p class="hint" id="hint">Сандықты бас та,<br>өз тапсырмаңды ал! 🗝️</p>
+ <p class="hint" id="hint">Сандықты бас та,<br class="tb"> өз тапсырмаңды ал! 🗝️</p>
  <div class="count" id="count"></div>
  <div class="keys">◀ ▶ — Ер / Әйел &nbsp;·&nbsp; OK / Enter — сандықты ашу</div>
  </div>
