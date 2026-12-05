@@ -266,7 +266,7 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
 
 <script>
 (function(){
-  const KEY = "altyn-tasks-v3";
+  const KEY = "altyn-tasks-v4";
   let g = "men", busy = false;
   const stage = document.getElementById("stage"), ov = document.getElementById("ov");
   const $ = id => document.getElementById(id);
@@ -393,7 +393,7 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
     const d = document.documentElement;
     if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen().catch(()=>{});
   });
-  $("reset").addEventListener("click", () => { const s = load(); s[g] = []; save(s); count(); });
+  $("reset").addEventListener("click", () => { save({}); count(); SFX.close(); });
   count();
 
   // жылтыр ұшқындар (фон)
