@@ -109,6 +109,8 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 30px;border-radius:40px;font-weight:700;font-size:15px;
   background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;box-shadow:0 6px 20px rgba(224,120,44,.45),inset 0 1px 0 rgba(255,255,255,.4);border:1px solid var(--gold2)}
 .btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid #f6d892;outline-offset:3px}
+.card .btn:focus-visible{outline-color:#c9601f}
 .btn.ghost{background:transparent;color:#8a3c12;box-shadow:none;border:1.5px solid #c98a4a}
 
 /* letter card overlay */
@@ -130,6 +132,9 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
 .card .orn{width:110px;height:34px;margin:4px auto 10px;display:block}
 .card .txt{font-size:18px;line-height:1.55;font-weight:600;color:#3a1d0e;text-wrap:pretty}
 .card .who{margin-top:14px;font-family:var(--display);font-style:italic;font-size:18px;color:#8a3c12}
+.card.hall .t-only,.card:not(.hall) .h-only{display:none!important}
+.card.flip{animation:flip .6s ease}
+@keyframes flip{0%{transform:perspective(900px) rotateY(0)}50%{transform:perspective(900px) rotateY(90deg)}100%{transform:perspective(900px) rotateY(0)}}
 .card .row{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .confetti{position:fixed;top:-12px;width:8px;height:12px;z-index:30;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -226,14 +231,18 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
  <div class="card">
   <svg class="cc tl"><use href="#crn"/></svg><svg class="cc tr"><use href="#crn"/></svg><svg class="cc bl"><use href="#crn"/></svg><svg class="cc br"><use href="#crn"/></svg>
   <div class="rib">Алтын сандық</div>
-  <div class="lbl">Сенің тапсырмаң</div>
-  <div class="no" id="no">№1</div>
+  <div class="lbl t-only">Сенің тапсырмаң</div>
+  <div class="lbl h-only">Зал тапсырмасы</div>
+  <div class="no t-only" id="no">№1</div>
+  <div class="no h-only">😈</div>
   <svg class="orn" style="color:#c98a4a"><use href="#horn"/></svg>
-  <p class="txt" id="txt"></p>
-  <p class="who">Орында да, сыйлығыңды ал! 🎁</p>
+  <p class="txt t-only" id="txt"></p>
+  <p class="txt h-only">Тапсырманы ауыстырдың! 🙈<br>Енді залдағылар саған өз тапсырмасын ойлап табады. Не айтса да — орындайсың! 😂</p>
+  <p class="who t-only">Орында да, сыйлығыңды ал! 🎁</p>
+  <p class="who h-only">Залдың сөзі — заң! 🎁</p>
   <div class="row">
-   <button class="btn" id="again" type="button">🗝️ Келесі адамға</button>
-   <button class="btn ghost" id="close" type="button">Жабу</button>
+   <button class="btn" id="done" type="button">✅ Орындаймын</button>
+   <button class="btn ghost t-only" id="skip" type="button">🔄 Басқа тапсырма</button>
   </div>
  </div>
 </div>
@@ -279,7 +288,9 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
         ch.forEach(f => tone(f, i * .16, i === 2 ? 1.2 : .18, "sawtooth", .045)));   // фанфара
       [0,1,2,3,4,5,6,7].forEach(i => tone(1800 + Math.random() * 1800, .5 + i * .06, .25, "sine", .05));
     },
-    close(){ tone(660, 0, .1, "triangle", .12); tone(440, .07, .14, "triangle", .1); }
+    close(){ tone(660, 0, .1, "triangle", .12); tone(440, .07, .14, "triangle", .1); },
+    done(){ [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .08, .35, "triangle", .15)); noise(.05, .6, .25, 2500, 4000); },
+    skip(){ [392, 370, 349, 330].forEach((f, i) => tone(f, i * .12, .2, "sawtooth", .07)); tone(220, .5, .5, "triangle", .15); }
   };
   function sndIcon(){ $("snd").textContent = muted ? "🔇" : "🔊"; }
 
@@ -315,17 +326,22 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
     setTimeout(() => {
       $("no").textContent = "№" + (i + 1);
       $("txt").textContent = TASKS[g][i];
-      ov.classList.add("show"); confetti(); count(); SFX.reveal();
+      card.classList.remove("hall");
+      ov.classList.add("show"); setTimeout(() => $("done").focus({preventScroll:true}), 700); confetti(); count(); SFX.reveal();
     }, 1250);
   }
-  function close(){
-    ov.classList.remove("show"); stage.classList.remove("open"); SFX.close();
+  function close(q){
+    ov.classList.remove("show"); stage.classList.remove("open"); if (q !== true) SFX.close();
     setTimeout(() => { busy = false; }, 450);
   }
   $("chest").addEventListener("click", open);
   $("chest").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-  $("close").addEventListener("click", close);
-  $("again").addEventListener("click", () => { close(); setTimeout(open, 600); });
+  const card = ov.querySelector(".card");
+  $("done").addEventListener("click", () => { SFX.done(); confetti(); close(true); });
+  $("skip").addEventListener("click", () => {
+    SFX.skip(); card.classList.remove("flip"); void card.offsetWidth; card.classList.add("flip");
+    setTimeout(() => { card.classList.add("hall"); $("done").focus({preventScroll:true}); }, 300);
+  });
   ov.addEventListener("click", e => { if (e.target === ov) close(); });
   document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
     if (busy) return;
@@ -341,7 +357,13 @@ main{position:relative;z-index:2;max-width:440px;margin:0 auto;min-height:100svh
     const k = e.key, showing = ov.classList.contains("show");
     if (showing){
       if (k === "Escape" || k === "Backspace" || k === "GoBack"){ e.preventDefault(); close(); }
-      else if (k === "Enter" || k === " " ){ e.preventDefault(); close(); setTimeout(open, 600); }
+      else if (k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown"){
+        e.preventDefault();
+        const bs = [...card.querySelectorAll(".row button")].filter(b => b.offsetParent);
+        const at = bs.indexOf(document.activeElement);
+        bs[(at + (k === "ArrowLeft" || k === "ArrowUp" ? -1 : 1) + bs.length) % bs.length].focus();
+      }
+      else if ((k === "Enter" || k === " ") && !(e.target.closest && e.target.closest(".card button"))){ e.preventDefault(); $("done").click(); }
       return;
     }
     if (k === "ArrowLeft"){ e.preventDefault(); setG("men"); }
