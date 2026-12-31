@@ -160,7 +160,7 @@ form .btn{margin:4px auto 0;max-width:none}
     <div id="santa"><img src="santa.webp" alt=""><img class="lid" id="blink" src="kirpik.webp" alt=""><button id="gift" type="button" aria-label="Шақыруды ашу"><img src="gift.webp" alt=""></button></div>
     <div id="flash"></div>
   </div>
-  <canvas id="snow"></canvas><audio id="ho" src="hohoho.mp3" preload="auto"></audio>
+  <canvas id="snow"></canvas><audio id="ho" src="hohoho.mp3?v=2" preload="auto"></audio>
   <div class="ctop"><img id="title" src="zhazu.webp?v=3" width="1200" height="781" alt="Жаңа жылдық кешке шақырамыз! 31 желтоқсан, сағат 21:00"><h1 id="hello" aria-live="polite">Хо-хо-хо!</h1></div>
   <div class="cbot"><button id="openBtn" type="button"><svg class="cap" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M4 26C2 12 18 4 40 6 70 0 96 6 130 3c40-4 76 4 118 0 38-3 70 3 104 1 28-1 46 6 44 22-1 12-14 13-20 4-6 14-22 14-28 0-8 8-20 8-26-2-8 20-28 18-34 0-10 8-24 6-30-2-8 14-24 14-32 1-10 10-24 8-30-2-8 18-28 18-36 1-8 8-20 8-28 0-10 18-30 16-36-1-10 8-22 6-28-2-8 14-26 14-32 1C26 38 6 40 4 26z"/></svg><span class="shine"></span><span class="lbl">Шақыруды ашу</span><i class="bulb" style="--x:3%;--y:50%;--k:#ffd24a;--t:-0.00s"></i><i class="bulb" style="--x:11%;--y:96%;--k:#5dff9b;--t:-0.45s"></i><i class="bulb" style="--x:26%;--y:100%;--k:#ff7a5c;--t:-0.90s"></i><i class="bulb" style="--x:42%;--y:100%;--k:#ffd24a;--t:-1.35s"></i><i class="bulb" style="--x:58%;--y:100%;--k:#ffd24a;--t:-1.80s"></i><i class="bulb" style="--x:74%;--y:100%;--k:#5dff9b;--t:-2.25s"></i><i class="bulb" style="--x:89%;--y:96%;--k:#ff7a5c;--t:-2.70s"></i><i class="bulb" style="--x:97%;--y:50%;--k:#ffd24a;--t:-3.15s"></i></button></div>
 </div>
@@ -266,7 +266,7 @@ function bells() {
 }
 var opened = false;
 function openGift() {
-  if (opened) return; opened = true; bells(); var hp = $("ho").play(); if (hp) hp.catch(function () {});
+  if (opened) return; opened = true; var hp = $("ho").play(); if (hp) hp.catch(bells);   // bells only if the recording cannot play
   /* freeze Santa where he is, so he glides back instead of jumping */
   var sa = $("santa"); sa.style.transform = getComputedStyle(sa).transform; sa.style.animation = "none"; void sa.offsetWidth;
   $("cover").classList.add("opened"); sa.style.transform = "";
