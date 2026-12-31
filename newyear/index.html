@@ -33,12 +33,6 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .stage>img,#open>img:first-child{position:absolute;left:-21.254%;top:0;width:142.508%;height:100%;display:block}
 #open{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease-in-out}
 .opened #open{opacity:1}
-/* eyelids: he blinks now and then, and winks once after the gift opens */
-.lid{position:absolute;left:42.508%;top:28.708%;width:17.003%;height:5.383%;opacity:0}
-#blink{animation:blink 5.2s 1.5s linear infinite}
-@keyframes blink{0%,1%,4.5%,100%{opacity:0}1.8%,3.4%{opacity:1}}
-.opened #wink{animation:wink .75s 1.5s ease-in-out both}
-@keyframes wink{0%,100%{opacity:0}22%,72%{opacity:1}}
 /* Santa is a cut-out over the same picture: he steps toward the guest and back */
 #santa{position:absolute;inset:0;transform-origin:50% 88%;will-change:transform;animation:near 7s ease-in-out infinite}
 #santa>img:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -150,14 +144,14 @@ form .btn{margin:4px auto 0;max-width:none}
 .foot b{display:block;font-size:clamp(34px,9.6vw,46px);line-height:1.15;margin-top:14px;text-shadow:none}
 .rise{animation:rise 1.8s ease-out both}
 @keyframes rise{from{transform:translateY(34px);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.lamp{opacity:.8}#santa,.shine::after,#blink{animation:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.lamp{opacity:.8}#santa,.shine::after{animation:none}}
 </style></head>
 <body class="locked">
 
 <div id="cover">
   <div class="stage" id="stage">
-    <img src="closed.jpg" alt="Аяз ата қызыл сыйлық ұсынып тұр"><div id="open"><img src="open.jpg" alt=""><img class="lid" id="wink" src="qysu.webp" alt=""></div>
-    <div id="santa"><img src="santa.webp" alt=""><img class="lid" id="blink" src="kirpik.webp" alt=""><button id="gift" type="button" aria-label="Шақыруды ашу"><img src="gift.webp" alt=""></button></div>
+    <img src="closed.jpg" alt="Аяз ата қызыл сыйлық ұсынып тұр"><div id="open"><img src="open.jpg" alt=""></div>
+    <div id="santa"><img src="santa.webp" alt=""><button id="gift" type="button" aria-label="Шақыруды ашу"><img src="gift.webp" alt=""></button></div>
     <div id="flash"></div>
   </div>
   <canvas id="snow"></canvas><audio id="ho" src="hohoho.mp3?v=3" preload="auto"></audio>
