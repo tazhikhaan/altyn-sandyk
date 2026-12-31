@@ -50,10 +50,20 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .ctop,.cbot{position:absolute;left:0;right:0;text-align:center;padding:0 22px;transition:opacity .3s}
 .ctop{top:0;padding-left:5px;padding-right:5px;padding-top:calc(env(safe-area-inset-top,0px) + 1.6vh);padding-bottom:7vh;background:linear-gradient(rgba(40,0,4,.95) 60%,rgba(40,0,4,0))}
 #title{display:block;width:min(100%,48vh);max-width:560px;height:auto;margin:0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+/* cover button: snow on top, a string of lights, a gleam that runs across */
+#openBtn{position:relative;width:100%;max-width:380px;height:82px;border-radius:44px;border:4px solid #ffd670;background:linear-gradient(#f0373c,#c0101c 48%,#8a0711);animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.55),0 0 8px 1px rgba(255,200,80,.45),inset 0 2px 0 rgba(255,255,255,.4)}50%{box-shadow:0 8px 20px rgba(0,0,0,.55),0 0 30px 9px rgba(255,205,90,.95),inset 0 2px 0 rgba(255,255,255,.4)}}
+#openBtn:active{filter:brightness(1.15)}
+#openBtn .cap{left:6px;right:6px;top:-19px;width:calc(100% - 12px);height:34px}
+#openBtn .lbl{position:relative;display:block;padding-top:8px;font:400 clamp(33px,9.6vw,41px)/1 Lobster,var(--d);letter-spacing:.5px;color:#fff3c4;text-shadow:0 2px 0 #6a0008,0 0 14px rgba(255,220,120,.75)}
+.shine{position:absolute;inset:0;border-radius:40px;overflow:hidden}
+.shine::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:26%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,250,220,.85),transparent);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,25%{left:-40%}75%,100%{left:125%}}
+#openBtn .bulb{transform:translate(-50%,-50%)}
 .ctop #hello{padding-top:30px;font-family:Lobster,var(--d);font-weight:400;font-size:clamp(50px,15vw,76px)}
 .ctop h1{font:700 clamp(31px,9.4vw,50px)/1.12 var(--d);color:var(--gold2);text-shadow:0 2px 10px #000;text-wrap:balance}
 .ctop p{color:#fff;font-size:clamp(20px,5.4vw,25px);font-weight:600;margin-top:8px;text-shadow:0 2px 8px #000;text-wrap:balance}
-.cbot{bottom:0;padding-top:30px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4vh);background:linear-gradient(rgba(40,0,4,0),rgba(40,0,4,.85) 45%)}
+.cbot{bottom:0;padding-top:30px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 3.6vh);background:linear-gradient(rgba(40,0,4,0),rgba(40,0,4,.85) 45%)}
 .opened .cbot,.opened .ctop p{opacity:0;pointer-events:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:380px;min-height:68px;padding:14px 22px;border-radius:40px;
   font-weight:700;font-size:23px;line-height:1.2;color:#4a0a06;background:linear-gradient(#ffe9b0,#eeb644 60%,#d9962a);border:2px solid #fff1c8;box-shadow:0 8px 22px rgba(0,0,0,.4)}
@@ -125,7 +135,7 @@ form .btn{margin:4px auto 0;max-width:none}
 .foot b{display:block;font-size:clamp(34px,9.6vw,46px);line-height:1.15;margin-top:14px;text-shadow:none}
 .rise{animation:rise 1s ease-out both}
 @keyframes rise{from{transform:translateY(60px) scale(.94);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.lamp{opacity:.8}#santa{animation:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.lamp{opacity:.8}#santa,.shine::after{animation:none}}
 </style></head>
 <body class="locked">
 
@@ -137,7 +147,7 @@ form .btn{margin:4px auto 0;max-width:none}
   </div>
   <canvas id="snow"></canvas>
   <div class="ctop"><img id="title" src="zhazu.webp?v=3" width="1200" height="781" alt="Жаңа жылдық кешке шақырамыз! 31 желтоқсан, сағат 21:00"><h1 id="hello" hidden>Хо-хо-хо!</h1></div>
-  <div class="cbot"><button class="btn" id="openBtn" type="button">Шақыруды ашу</button></div>
+  <div class="cbot"><button id="openBtn" type="button"><svg class="cap" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M4 26C2 12 18 4 40 6 70 0 96 6 130 3c40-4 76 4 118 0 38-3 70 3 104 1 28-1 46 6 44 22-1 12-14 13-20 4-6 14-22 14-28 0-8 8-20 8-26-2-8 20-28 18-34 0-10 8-24 6-30-2-8 14-24 14-32 1-10 10-24 8-30-2-8 18-28 18-36 1-8 8-20 8-28 0-10 18-30 16-36-1-10 8-22 6-28-2-8 14-26 14-32 1C26 38 6 40 4 26z"/></svg><span class="shine"></span><span class="lbl">Шақыруды ашу</span><i class="bulb" style="--x:3%;--y:50%;--k:#ffd24a;--t:-0.00s"></i><i class="bulb" style="--x:11%;--y:96%;--k:#5dff9b;--t:-0.45s"></i><i class="bulb" style="--x:26%;--y:100%;--k:#ff7a5c;--t:-0.90s"></i><i class="bulb" style="--x:42%;--y:100%;--k:#ffd24a;--t:-1.35s"></i><i class="bulb" style="--x:58%;--y:100%;--k:#ffd24a;--t:-1.80s"></i><i class="bulb" style="--x:74%;--y:100%;--k:#5dff9b;--t:-2.25s"></i><i class="bulb" style="--x:89%;--y:96%;--k:#ff7a5c;--t:-2.70s"></i><i class="bulb" style="--x:97%;--y:50%;--k:#ffd24a;--t:-3.15s"></i></button></div>
 </div>
 
 <div class="bg"></div><canvas id="snow2"></canvas>
