@@ -108,6 +108,10 @@ h1.gold{font-size:clamp(42px,12.4vw,60px);line-height:1.08}
 .addr{font:400 clamp(27px,7.8vw,36px)/1.22 Lobster,var(--d);color:#ffeeb5;text-shadow:0 2px 4px rgba(60,0,0,.8)}
 .velvet small{display:block;font:600 19px/1.4 var(--b);color:#fff;margin-bottom:4px}
 .velvet .btn{margin-top:20px}
+.fun{list-style:none;margin:18px auto 0;display:inline-grid;gap:14px;text-align:left;font-weight:700;font-size:21px;line-height:1.3}
+.fun li{display:flex;align-items:center;gap:14px}
+.fun i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #ffe2a0;background:radial-gradient(circle at 32% 26%,#fff 0 6%,rgba(255,255,255,.5) 13%,transparent 26%),radial-gradient(circle at 40% 36%,var(--a),var(--b) 60%,var(--c))}
+.wish{margin-top:20px;font-size:21px;font-weight:600;line-height:1.5;text-wrap:pretty}
 /* photos as prints */
 .print{background:#fffdf6;padding:11px 11px 14px;border-radius:5px;box-shadow:0 14px 30px rgba(0,0,0,.55);margin:34px 6px 0;transform:rotate(-1.8deg);color:#8f0f17;font:400 clamp(25px,7.2vw,32px)/1.2 Lobster,var(--d)}
 .print+.print{transform:rotate(1.6deg);margin-top:30px}
@@ -174,7 +178,12 @@ form .btn{margin:4px auto 0;max-width:none}
     <figure class="print"><img src="shyrsha.jpg" width="1080" height="1440" loading="lazy" alt="Безендірілген шырша мен оның түбіндегі сыйлықтар"><figcaption>Шыршамыз жарқырап тұр!</figcaption></figure>
     <figure class="print"><img src="dastarkhan.jpg" width="958" height="1086" loading="lazy" alt="Жайылған мерекелік дастарқан мен шырша"><figcaption>Дастарқанымыз жайылды!</figcaption></figure>
   </div>
-  <p class="say">Ән-күй, <span style="white-space:nowrap">әзіл-күлкі,</span> қызықты ойындар және Аяз атаның сыйлықтары болады. Келіңіздер, Жаңа жылды бір дастарқан басында бірге қарсы алайық!</p>
+  <div class="snowy velvet"><svg class="cap" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M4 26C2 12 18 4 40 6 70 0 96 6 130 3c40-4 76 4 118 0 38-3 70 3 104 1 28-1 46 6 44 22-1 12-14 13-20 4-6 14-22 14-28 0-8 8-20 8-26-2-8 20-28 18-34 0-10 8-24 6-30-2-8 14-24 14-32 1-10 10-24 8-30-2-8 18-28 18-36 1-8 8-20 8-28 0-10 18-30 16-36-1-10 8-22 6-28-2-8 14-26 14-32 1C26 38 6 40 4 26z"/></svg>
+    <p class="addr">Бүгінгі кеште сіздерді не күтіп тұр?</p>
+    <ul class="fun"><li><i class="R"></i>Қызықты ойындар</li><li><i class="G"></i>Ән мен күлкі</li><li><i class="E"></i>Аяз атаның сыйлықтары</li></ul>
+    <p class="wish">Бір ғана өтінішіміз бар: кешке жарқын жүзбен, көтеріңкі көңіл күймен келіңіздер! Бәріміз бірге ойнап, бірге күлеміз.</p>
+  </div>
+  <p class="say">Жаңа жылды бір дастарқан басында бірге қарсы алайық!</p>
 
   <section class="snowy card" id="rsvp"><svg class="cap" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M4 26C2 12 18 4 40 6 70 0 96 6 130 3c40-4 76 4 118 0 38-3 70 3 104 1 28-1 46 6 44 22-1 12-14 13-20 4-6 14-22 14-28 0-8 8-20 8-26-2-8 20-28 18-34 0-10 8-24 6-30-2-8 14-24 14-32 1-10 10-24 8-30-2-8 18-28 18-36 1-8 8-20 8-28 0-10 18-30 16-36-1-10 8-22 6-28-2-8 14-26 14-32 1C26 38 6 40 4 26z"/></svg>
     <div id="ask">
