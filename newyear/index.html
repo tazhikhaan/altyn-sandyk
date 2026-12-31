@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Жаңа жылдық шақыру</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3a0206">
+<meta property="og:title" content="🎁 Жаңа жылдық шақыру">
+<meta property="og:description" content="Сабырхандар әулеті сіздерді Жаңа жылдық кешке шақырады. 31 желтоқсан, 21:00">
+<meta property="og:image" content="https://tazhikhaan.github.io/altyn-sandyk/newyear/og.jpg?v=4">
+<meta property="og:url" content="https://tazhikhaan.github.io/altyn-sandyk/newyear/">
+<meta property="og:type" content="website">
+<link rel="preload" as="image" href="closed.jpg"><link rel="preload" as="image" href="open.jpg"><link rel="preload" as="image" href="zhazu.webp?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Lora:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Guests are 60-70: body text 20px+, one column, big targets, strong contrast. */
+:root{--red:#8f0f17;--deep:#3a0206;--gold:#e3b04b;--gold2:#ffe2a0;--paper:#fff8ea;--ink:#3b1410;
+  --d:Lora,Georgia,"Times New Roman",serif;--b:Montserrat,Roboto,"Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--deep)}
+body{background:var(--deep);color:var(--ink);font:500 20px/1.55 var(--b);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden;position:fixed;inset:0;width:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #1d6fd8;outline-offset:3px}
+
+/* cover */
+#cover{position:fixed;inset:0;z-index:10;overflow:hidden;background:#260003;transition:opacity 1.5s ease-in-out}
+#cover.gone{opacity:0;pointer-events:none}
+.stage{position:absolute;left:50%;bottom:-1%;height:82%;aspect-ratio:941/1672;transform:translateX(-50%)}
+.stage>img,#open>img:first-child{-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+@media (min-aspect-ratio:64/100){.stage>img,#open>img:first-child{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 14%);-webkit-mask-composite:source-in;mask-composite:intersect}}
+.stage>img,#open>img:first-child{position:absolute;left:-21.254%;top:0;width:142.508%;height:100%;display:block}
+#open{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease-in-out}
+.opened #open{opacity:1}
+/* Santa is a cut-out over the same picture: he steps toward the guest and back */
+#santa{position:absolute;inset:0;transform-origin:50% 88%;will-change:transform;animation:near 7s ease-in-out infinite}
+#santa>img:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}
+@keyframes near{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.opened #santa{animation:none;transform:none;opacity:0;transition:transform .8s ease-in-out,opacity 1.1s ease-in-out;pointer-events:none}
+#gift{position:absolute;left:17.003%;top:44.258%;width:68.013%;height:35.885%;padding:0;transform-origin:50% 62%}
+#gift img{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 16px rgba(20,0,0,.6))}
+.opened #gift{pointer-events:none}
+.lamp{position:absolute;width:3.4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6cf 0,rgba(255,200,80,.75) 30%,transparent 70%);transform:translate(-50%,-50%);animation:tw 2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0}50%{opacity:1}}
+#flash{position:absolute;left:50%;top:62%;width:40%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fffdf0 0,#ffe08a 35%,rgba(255,190,60,0) 70%);transform:translate(-50%,-50%) scale(0);opacity:0}
+.stage{transition:transform 2s ease-in-out;transform-origin:50% 62%}
+.leaving .stage{transform:translateX(-50%) scale(1.22)}
+.leaving #flash{animation:flash 2s ease-in-out forwards}
+@keyframes flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}100%{opacity:.95;transform:translate(-50%,-50%) scale(8)}}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ctop,.cbot{position:absolute;left:0;right:0;text-align:center;padding:0 22px}
+#title,.cbot,#hello{transition:opacity .7s ease-in-out,transform 1.1s ease-out}
+.ctop{top:0;padding-left:5px;padding-right:5px;padding-top:calc(env(safe-area-inset-top,0px) + 1.6vh);padding-bottom:7vh;background:linear-gradient(rgba(40,0,4,.95) 60%,rgba(40,0,4,0))}
+#title{display:block;width:min(100%,48vh);max-width:560px;height:auto;margin:0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.opened:not(.leaving) #hello{opacity:1;transform:none;transition-delay:.55s}
+/* cover button: snow on top, a string of lights, a gleam that runs across */
+#openBtn{position:relative;width:100%;max-width:380px;height:82px;border-radius:44px;border:4px solid #ffd670;background:linear-gradient(#f0373c,#c0101c 48%,#8a0711);animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.55),0 0 8px 1px rgba(255,200,80,.45),inset 0 2px 0 rgba(255,255,255,.4)}50%{box-shadow:0 8px 20px rgba(0,0,0,.55),0 0 30px 9px rgba(255,205,90,.95),inset 0 2px 0 rgba(255,255,255,.4)}}
+#openBtn:active{filter:brightness(1.15)}
+#openBtn .cap{left:6px;right:6px;top:-19px;width:calc(100% - 12px);height:34px}
+#openBtn .lbl{position:relative;display:block;padding-top:8px;font:400 clamp(33px,9.6vw,41px)/1 Lobster,var(--d);letter-spacing:.5px;color:#fff3c4;text-shadow:0 2px 0 #6a0008,0 0 14px rgba(255,220,120,.75)}
+.shine{position:absolute;inset:0;border-radius:40px;overflow:hidden}
+.shine::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:26%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,250,220,.85),transparent);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,25%{left:-40%}75%,100%{left:125%}}
+#openBtn .bulb{transform:translate(-50%,-50%)}
+.ctop #hello{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 7vh);opacity:0;transform:scale(.82);font-family:Lobster,var(--d);font-weight:400;font-size:clamp(50px,15vw,76px)}
+.ctop h1{font:700 clamp(31px,9.4vw,50px)/1.12 var(--d);color:var(--gold2);text-shadow:0 2px 10px #000;text-wrap:balance}
+.ctop p{color:#fff;font-size:clamp(20px,5.4vw,25px);font-weight:600;margin-top:8px;text-shadow:0 2px 8px #000;text-wrap:balance}
+.cbot{bottom:0;padding-top:30px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 3.6vh);background:linear-gradient(rgba(40,0,4,0),rgba(40,0,4,.85) 45%)}
+.opened .cbot,.opened #title,.leaving #hello{opacity:0;pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:380px;min-height:68px;padding:14px 22px;border-radius:40px;
+  font-weight:700;font-size:23px;line-height:1.2;color:#4a0a06;background:linear-gradient(#ffe9b0,#eeb644 60%,#d9962a);border:2px solid #fff1c8;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.65}
+.btn.red{color:#fff;background:linear-gradient(#c81f2a,#8f0f17);border-color:var(--gold)}
+
+/* invitation */
+.bg{position:fixed;left:0;right:0;top:0;height:100lvh;background:linear-gradient(rgba(38,0,8,.42),rgba(38,0,8,.55)),url(fon.jpg) 50% 0/cover #3a0206}
+/* full snow behind the text, only a faint layer in front, so letters stay clear */
+.fall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#snow2{z-index:3}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 40px);text-align:center;color:#fff;overflow:hidden}
+.gold,.card h2,.foot b{font-family:Lobster,var(--d);font-weight:400;letter-spacing:.5px}
+.gold,.foot b{background:linear-gradient(#fffbe6 8%,#ffdf86 42%,#f0a92e 62%,#ffe9a8 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #4a0a00) drop-shadow(0 3px 9px rgba(0,0,0,.7));padding:.08em .1em .16em}
+/* spruce garland with hanging baubles */
+.garl{position:relative;margin:0 -24px;height:158px}
+.garl img{position:absolute;left:0;top:-6px;width:100%;min-width:460px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.garl.low{height:104px;transform:scaleY(-1);margin-top:14px;margin-bottom:calc(-40px - env(safe-area-inset-bottom,0px))}.garl.low img{top:0}
+.ball{position:absolute;top:0;width:2px;height:var(--h);left:var(--x);background:linear-gradient(#0000 40%,#ffd97a);transform-origin:50% 0;animation:swing 4s ease-in-out infinite alternate;animation-delay:var(--t,0s)}
+.ball::after{content:"";position:absolute;left:50%;top:100%;width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);border-radius:50%;box-shadow:0 8px 14px rgba(0,0,0,.45);
+  background:radial-gradient(circle at 32% 26%,#fff 0 5%,rgba(255,255,255,.55) 11%,transparent 24%),radial-gradient(circle at 70% 84%,rgba(255,220,150,.5),transparent 28%),radial-gradient(circle at 38% 34%,var(--a),var(--b) 58%,var(--c))}
+.R{--a:#ff5a4d;--b:#c30f1d;--c:#4d0008}.G{--a:#ffe89a;--b:#dc9a22;--c:#6b3c00}.E{--a:#4fc48a;--b:#0d7444;--c:#022a18}
+@keyframes swing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.bulb{position:absolute;left:var(--x);top:var(--y);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff 15%,var(--k) 60%);box-shadow:0 0 12px 5px var(--k);animation:tw2 1.8s ease-in-out infinite;animation-delay:var(--t)}
+@keyframes tw2{0%,100%{opacity:1}50%{opacity:.25}}
+h1.gold{font-size:clamp(42px,12.4vw,60px);line-height:1.08}
+/* snow-capped panels */
+.snowy{position:relative;margin-top:44px;border-radius:22px}
+.cap{position:absolute;left:-7px;right:-7px;top:-22px;height:44px;width:calc(100% + 14px);filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));z-index:1}
+.velvet{padding:44px 16px 30px;background:radial-gradient(ellipse at 50% 0,#b51c28,#7b0a14 60%,#560610);border:2px solid #f0c360;box-shadow:0 16px 34px rgba(0,0,0,.5),inset 0 0 50px rgba(0,0,0,.35)}
+.poem{font:400 clamp(25px,7.2vw,33px)/1.36 Lobster,var(--d);color:#fff6dc;text-shadow:0 2px 4px rgba(60,0,0,.8)}
+.poem b{font-weight:400;color:#ffd66b}
+.say{margin:30px 4px 0;font-size:21px;font-weight:600;line-height:1.55;text-shadow:0 1px 3px #200,0 0 14px #200;text-wrap:balance}
+/* date and time are two hanging baubles */
+.balls{display:flex;justify-content:center;gap:4%;margin-top:8px}
+.big{width:48%;max-width:220px;padding-top:var(--p);position:relative;transform-origin:50% 0;animation:swing 5s ease-in-out infinite alternate;animation-delay:var(--t)}
+.big::before{content:"";position:absolute;left:50%;top:0;height:calc(var(--p) - 12px);width:2px;background:linear-gradient(transparent,#ffd97a 40%)}
+.big::after{content:"";position:absolute;left:50%;top:calc(var(--p) - 14px);width:30px;height:18px;margin-left:-15px;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#8a5a10,#ffe9a0 45%,#a86e14)}
+.orb{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 14px 26px rgba(0,0,0,.5),inset 0 -14px 30px rgba(0,0,0,.35);
+  background:radial-gradient(ellipse at 30% 15%,rgba(255,255,255,.85) 0 3%,rgba(255,255,255,.28) 10%,transparent 20%),radial-gradient(circle at 42% 38%,var(--a),var(--b) 55%,var(--c));text-shadow:0 2px 5px rgba(0,0,0,.75)}
+.orb.R{--a:#dc2a30;--b:#b00f1b}.orb.E{--a:#17915a;--b:#0a6a3e}
+.orb strong{font:400 clamp(44px,13.6vw,66px)/1 Lobster,var(--d);color:#ffeeb5}
+.orb span{font-weight:700;font-size:clamp(17px,4.9vw,22px);line-height:1.25}
+.addr{font:400 clamp(27px,7.8vw,36px)/1.22 Lobster,var(--d);color:#ffeeb5;text-shadow:0 2px 4px rgba(60,0,0,.8)}
+.velvet small{display:block;font:600 19px/1.4 var(--b);color:#fff;margin-bottom:4px}
+.velvet .btn{margin-top:20px}
+.fun{list-style:none;margin:18px auto 0;display:inline-grid;gap:14px;text-align:left;font-weight:700;font-size:21px;line-height:1.3}
+.fun li{display:flex;align-items:center;gap:14px}
+.fun i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #ffe2a0;background:radial-gradient(circle at 32% 26%,#fff 0 6%,rgba(255,255,255,.5) 13%,transparent 26%),radial-gradient(circle at 40% 36%,var(--a),var(--b) 60%,var(--c))}
+.wish{margin-top:20px;font-size:21px;font-weight:600;line-height:1.5;text-wrap:pretty}
+/* photos as prints */
+.print{background:#fffdf6;padding:11px 11px 14px;border-radius:5px;box-shadow:0 14px 30px rgba(0,0,0,.55);margin:34px 6px 0;transform:rotate(-1.8deg);color:#8f0f17;font:400 clamp(25px,7.2vw,32px)/1.2 Lobster,var(--d)}
+.print+.print{transform:rotate(1.6deg);margin-top:30px}
+.print figcaption{text-wrap:balance}
+.print img{width:100%;height:auto;display:block;border-radius:3px;margin-bottom:12px}
+/* reply letter */
+.card{padding:46px 22px 30px;color:var(--ink);border:9px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(135deg,#c81f2a 0 13px,#fff 13px 26px) border-box;box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.card .cap{left:-14px;right:-14px;top:-30px;width:calc(100% + 28px)}
+.card h2{color:var(--red);font-size:clamp(30px,8.6vw,40px);line-height:1.18;text-wrap:balance}
+.card p{margin-top:14px;text-wrap:pretty}
+form{text-align:left;margin-top:20px;display:grid;gap:16px}
+label.t{font-weight:700;font-size:21px}
+input[type=text]{width:100%;min-height:64px;border:2px solid #b98534;border-radius:14px;background:#fff;padding:10px 16px;font-size:22px;margin-top:8px}
+.opt{display:flex;align-items:center;gap:14px;min-height:68px;border:2px solid #d8b67a;border-radius:16px;background:#fff;padding:12px 16px;font-weight:700;font-size:21px;line-height:1.25;cursor:pointer}
+.opt input{width:28px;height:28px;flex:none;accent-color:var(--red)}
+.opt:has(input:checked){border-color:var(--red);background:#fdeccb}
+form .btn{margin:4px auto 0;max-width:none}
+#err{color:#b00012;font-weight:700;font-size:20px;text-align:center}#err:empty{display:none}
+.num{margin:22px auto 0;max-width:270px;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.7);box-shadow:0 14px 26px rgba(0,0,0,.4),inset 0 -14px 30px rgba(0,0,0,.35);
+  background:radial-gradient(ellipse at 30% 15%,rgba(255,255,255,.8) 0 3%,rgba(255,255,255,.25) 10%,transparent 20%),radial-gradient(circle at 42% 38%,#dc2a30,#b00f1b 55%,#4d0008)}
+.num span{display:block;font-size:18px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.num strong{display:block;font:400 82px/1.1 Lobster,var(--d);color:#ffeeb5}
+.lnk{display:block;margin:20px auto 0;padding:12px;font-weight:700;font-size:20px;color:var(--red);text-decoration:underline;text-underline-offset:5px}
+.foot{padding:38px 4px 0;font-size:21px;font-weight:600;text-shadow:0 1px 3px #200,0 0 14px #200;text-wrap:balance}
+.foot b{display:block;font-size:clamp(34px,9.6vw,46px);line-height:1.15;margin-top:14px;text-shadow:none}
+.rise{animation:rise 1.8s ease-out both}
+@keyframes rise{from{transform:translateY(34px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.lamp{opacity:.8}#santa,.shine::after{animation:none}}
+</style></head>
+<body class="locked">
+
+<div id="cover">
+  <div class="stage" id="stage">
+    <img src="closed.jpg" alt="Аяз ата қызыл сыйлық ұсынып тұр"><div id="open"><img src="open.jpg" alt=""></div>
+    <div id="santa"><img src="santa.webp" alt=""><button id="gift" type="button" aria-label="Шақыруды ашу"><img src="gift.webp" alt=""></button></div>
+    <div id="flash"></div>
+  </div>
+  <canvas id="snow"></canvas><audio id="ho" src="hohoho.mp3?v=3" preload="auto"></audio><audio id="chime" src="qonyrau.mp3?v=3" preload="auto"></audio>
+  <div class="ctop"><img id="title" src="zhazu.webp?v=3" width="1200" height="781" alt="Жаңа жылдық кешке шақырамыз! 31 желтоқсан, сағат 21:00"><h1 id="hello" aria-live="polite">Хо-хо-хо!</h1></div>
+  <div class="cbot"><button id="openBtn" type="button"><svg class="cap" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M4 26C2 12 18 4 40 6 70 0 96 6 130 3c40-4 76 4 118 0 38-3 70 3 104 1 28-1 46 6 44 22-1 12-14 13-20 4-6 14-22 14-28 0-8 8-20 8-26-2-8 20-28 18-34 0-10 8-24 6-30-2-8 14-24 14-32 1-10 10-24 8-30-2-8 18-28 18-36 1-8 8-20 8-28 0-10 18-30 16-36-1-10 8-22 6-28-2-8 14-26 14-32 1C26 38 6 40 4 26z"/></svg><span class="shine"></span><span class="lbl">Шақыруды ашу</span><i class="bulb" style="--x:3%;--y:50%;--k:#ffd24a;--t:-0.00s"></i><i class="bulb" style="--x:11%;--y:96%;--k:#5dff9b;--t:-0.45s"></i><i class="bulb" style="--x:26%;--y:100%;--k:#ff7a5c;--t:-0.90s"></i><i class="bulb" style="--x:42%;--y:100%;--k:#ffd24a;--t:-1.35s"></i><i class="bulb" style="--x:58%;--y:100%;--k:#ffd24a;--t:-1.80s"></i><i class="bulb" style="--x:74%;--y:100%;--k:#5dff9b;--t:-2.25s"></i><i class="bulb" style="--x:89%;--y:96%;--k:#ff7a5c;--t:-2.70s"></i><i class="bulb" style="--x:97%;--y:50%;--k:#ffd24a;--t:-3.15s"></i></button></div>
+</div>
+
+<div class="bg"></div><canvas class="fall" id="snow3"></canvas><canvas class="fall" id="snow2"></canvas>
+<main id="main" inert>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#bcd6ee"/></linearGradient></svg>
+  <div class="garl" aria-hidden="true"><img src="shyrsha-butaq.webp" alt=""><i class="ball R" style="--x:10%;--h:84px;--s:46px;--t:-0s"></i><i class="ball G" style="--x:24%;--h:60px;--s:30px;--t:-1s"></i><i class="ball E" style="--x:37%;--h:92px;--s:34px;--t:-2.4s"></i><i class="ball G" style="--x:64%;--h:88px;--s:38px;--t:-0.7s"></i><i class="ball R" style="--x:77%;--h:58px;--s:32px;--t:-3s"></i><i class="ball E" style="--x:90%;--h:90px;--s:44px;--t:-1.8s"></i><i class="bulb" style="--x:4%;--y:40px;--k:#ffb52e;--t:-0.00s"></i><i class="bulb" style="--x:16%;--y:30px;--k:#ff4a3d;--t:-0.31s"></i><i class="bulb" style="--x:29%;--y:44px;--k:#ffd86b;--t:-0.62s"></i><i class="bulb" style="--x:43%;--y:30px;--k:#ff4a3d;--t:-0.93s"></i><i class="bulb" style="--x:55%;--y:46px;--k:#ffb52e;--t:-1.24s"></i><i class="bulb" style="--x:70%;--y:30px;--k:#ffd86b;--t:-1.55s"></i><i class="bulb" style="--x:83%;--y:42px;--k:#ff4a3d;--t:-1.86s"></i><i class="bulb" style="--x:95%;--y:34px;--k:#ffb52e;--t:-2.17s"></i></div>
+  <div id="inv">
+    <h1 class="gold">Қадірлі қонақтар!</h1>
+    <div class="snowy velvet"><svg class="cap" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M4 26C2 12 18 4 40 6 70 0 96 6 130 3c40-4 76 4 118 0 38-3 70 3 104 1 28-1 46 6 44 22-1 12-14 13-20 4-6 14-22 14-28 0-8 8-20 8-26-2-8 20-28 18-34 0-10 8-24 6-30-2-8 14-24 14-32 1-10 10-24 8-30-2-8 18-28 18-36 1-8 8-20 8-28 0-10 18-30 16-36-1-10 8-22 6-28-2-8 14-26 14-32 1C26 38 6 40 4 26z"/></svg>
+      <p class="poem">Ақ қар жауып,<br>аппақ боп дала беті,<br><b>Жаңа жылдың</b><br>жақындап келді сәті.<br>Төрімізге<br>шақырып, күтіп отыр<br>Сіздерді<br><b>Сабырхандардың әулеті!</b></p>
+    </div>
+    <p class="say">Шыршамыздың шамдары жанды, Аяз ата да жолға шықты. Енді тек сіздер жетпей тұрсыздар!</p>
+  </div>
+  <div class="balls">
+    <div class="big" style="--p:46px;--t:0s"><div class="orb R"><strong>31</strong><span>желтоқсан<br>бейсенбі</span></div></div>
+    <div class="big" style="--p:78px;--t:-2.5s"><div class="orb E"><span>кешкі сағат</span><strong>21:00</strong></div></div>
+  </div>
+  <div class="snowy velvet"><svg class="cap" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M4 26C2 12 18 4 40 6 70 0 96 6 130 3c40-4 76 4 118 0 38-3 70 3 104 1 28-1 46 6 44 22-1 12-14 13-20 4-6 14-22 14-28 0-8 8-20 8-26-2-8 20-28 18-34 0-10 8-24 6-30-2-8 14-24 14-32 1-10 10-24 8-30-2-8 18-28 18-36 1-8 8-20 8-28 0-10 18-30 16-36-1-10 8-22 6-28-2-8 14-26 14-32 1C26 38 6 40 4 26z"/></svg>
+    <small>📍 Мекенжайымыз</small>
+    <p class="addr">Ахмет Жұбанов<br>көшесі, 114А</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://2gis.kz/shymkent/geo/22659371323120873/69.536234,42.291903">Картадан ашу</a>
+  </div>
+  <div style="padding-top:8px">
+    <figure class="print"><img src="shyrsha.jpg" width="1080" height="1440" loading="lazy" alt="Безендірілген шырша мен оның түбіндегі сыйлықтар"><figcaption>Шыршамыз жарқырап тұр!</figcaption></figure>
+    <figure class="print"><img src="dastarkhan.jpg" width="958" height="1086" loading="lazy" alt="Жайылған мерекелік дастарқан мен шырша"><figcaption>Дастарқанымыз жайылды!</figcaption></figure>
+  </div>
+  <div class="snowy velvet"><svg class="cap" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M4 26C2 12 18 4 40 6 70 0 96 6 130 3c40-4 76 4 118 0 38-3 70 3 104 1 28-1 46 6 44 22-1 12-14 13-20 4-6 14-22 14-28 0-8 8-20 8-26-2-8 20-28 18-34 0-10 8-24 6-30-2-8 14-24 14-32 1-10 10-24 8-30-2-8 18-28 18-36 1-8 8-20 8-28 0-10 18-30 16-36-1-10 8-22 6-28-2-8 14-26 14-32 1C26 38 6 40 4 26z"/></svg>
+    <p class="addr">Бүгінгі кеште сіздерді не күтіп тұр?</p>
+    <ul class="fun"><li><i class="R"></i>Қызықты ойындар</li><li><i class="G"></i>Ән мен күлкі</li><li><i class="E"></i>Аяз атаның сыйлықтары</li></ul>
+    <p class="wish">Бір ғана өтінішіміз бар: кешке жарқын жүзбен, көтеріңкі көңіл күймен келіңіздер! Бәріміз бірге ойнап, бірге күлеміз.</p>
+  </div>
+  <p class="say">Жаңа жылды бір дастарқан басында бірге қарсы алайық!</p>
+
+  <section class="snowy card" id="rsvp"><svg class="cap" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M4 26C2 12 18 4 40 6 70 0 96 6 130 3c40-4 76 4 118 0 38-3 70 3 104 1 28-1 46 6 44 22-1 12-14 13-20 4-6 14-22 14-28 0-8 8-20 8-26-2-8 20-28 18-34 0-10 8-24 6-30-2-8 14-24 14-32 1-10 10-24 8-30-2-8 18-28 18-36 1-8 8-20 8-28 0-10 18-30 16-36-1-10 8-22 6-28-2-8 14-26 14-32 1C26 38 6 40 4 26z"/></svg>
+    <div id="ask">
+      <h2>Кешке қатысасыз ба?</h2>
+      <p>Әр адам өзі бөлек толтырады. Әрқайсыңызға жаңа жылдық ойынның жеке нөмірі беріледі.</p>
+      <form id="f" novalidate>
+        <label class="t">Аты-жөніңіз<input type="text" id="name" maxlength="60" autocomplete="off" autocapitalize="words"></label>
+        <label class="opt"><input type="radio" name="c" value="yes">Иә, келемін</label>
+        <label class="opt"><input type="radio" name="c" value="no">Өкінішке қарай, келе алмаймын</label>
+        <div id="err" role="alert"></div>
+        <button class="btn red" id="send">Жауап жіберу</button>
+      </form>
+      <button class="lnk" id="back" type="button" hidden>Менің нөмірімді көрсету</button>
+    </div>
+    <div id="res" hidden>
+      <div id="yes"><h2>Рақмет! Жаңа жылдық кеште күтеміз!</h2>
+        <div id="nums"></div>
+        <p>Осы нөмірмен кештегі ойынға қатысасыз. Ұмытып қалмау үшін экранды суретке түсіріп алыңыз.</p></div>
+      <div id="no"><h2>Жауабыңызға рақмет!</h2><p>Келесі қуанышта бірге болайық. Жаңа жылыңыз құтты болсын!</p></div>
+      <button class="lnk" id="more" type="button">Тағы бір адамды жазу</button>
+    </div>
+  </section>
+
+  <div class="foot">Келер жыл денсаулық, береке мен бақыт әкелсін! Жаңа жылдарыңыз құтты болсын!<br><b>Құрметпен,<br>Сабырхандар әулеті</b></div>
+  <div class="garl low" aria-hidden="true"><img src="shyrsha-butaq.webp" alt=""></div>
+</main>
+
+<script>
+/* ===== SETTINGS ===== */
+var API_URL = "https://script.google.com/macros/s/AKfycbyCaRCEGJ2RiXJ70scZsvn54LxHwzUVWy9dliltllGMlTPT0PczwQgYt0M_U-ovfkvN/exec";
+/* ==================== */
+function $(i) { return document.getElementById(i); }
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+
+/* tree lights, in % of the picture */
+[[6,13],[12,18],[14,24.5],[7,28],[18,30],[12,37.5],[22,31],[9,43],[13,47],[25,35],[10,53],[17,41]].forEach(function (p, i) {
+  var l = document.createElement("i"); l.className = "lamp"; l.style.left = p[0] + "%"; l.style.top = p[1] + "%";
+  l.style.animationDelay = -(i * .37 % 2) + "s"; $("stage").insertBefore(l, $("santa"));
+});
+
+/* snow */
+function snow(cv, n, color) {
+  var c = cv.getContext("2d"), W, H, fl = [], on = true;
+  function size() { W = cv.width = cv.clientWidth; H = cv.height = cv.clientHeight; }
+  size(); addEventListener("resize", size);
+  for (var i = 0; i < n; i++) fl.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, s: .0006 + Math.random() * .0012, p: Math.random() * 6 });
+  (function draw(t) {
+    if (!on) return;
+    c.clearRect(0, 0, W, H); c.fillStyle = color;
+    fl.forEach(function (f) { f.y += f.s; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+      c.beginPath(); c.arc(f.x * W + Math.sin((t || 0) / 1400 + f.p) * 14, f.y * H, f.r, 0, 7); c.fill(); });
+    requestAnimationFrame(draw);
+  })(0);
+  return function () { on = false; };
+}
+var calm = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+var stopSnow = calm ? function () {} : snow($("snow"), 70, "rgba(255,255,255,.85)");
+
+/* sleigh bells, made in the browser; allowed because it starts from a tap */
+function bells() {
+  try {
+    var A = new (window.AudioContext || window.webkitAudioContext)(), t0 = A.currentTime + .03;
+    function ding(f, t, d, v) { [1, 2.76, 5.4].forEach(function (m, i) { var o = A.createOscillator(), g = A.createGain(); o.frequency.value = f * m;
+      g.gain.setValueAtTime(.0001, t0 + t); g.gain.exponentialRampToValueAtTime(v / (i * 2 + 1), t0 + t + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + t + d / (i + 1));
+      o.connect(g); g.connect(A.destination); o.start(t0 + t); o.stop(t0 + t + d); }); }
+    [659, 659, 659, 0, 659, 659, 659, 0, 659, 784, 523, 587, 659].forEach(function (f, i) { if (f) ding(f, i * .19, 1, .055); });
+    [523, 659, 784, 1047].forEach(function (f) { ding(f, 2.9, 2.4, .06); });
+  } catch (e) {}
+}
+/* Short bells when the page opens. Phones block sound before the first touch, so if it
+   is refused it plays on that first touch instead. */
+var ch = $("chime"), rang = false; ch.volume = .8;
+function ring() { if (rang) return; var p = ch.play(); if (p) p.then(function () { rang = true; }).catch(function () {}); }
+ring();
+["touchend", "click", "keydown"].forEach(function (n) { document.addEventListener(n, ring, { capture: true, passive: true }); });
+var opened = false;
+function openGift() {
+  if (opened) return; opened = true; var hp = $("ho").play(); if (hp) hp.catch(bells);   // bells only if the recording cannot play
+  /* freeze Santa where he is, so he glides back instead of jumping */
+  var sa = $("santa"); sa.style.transform = getComputedStyle(sa).transform; sa.style.animation = "none"; void sa.offsetWidth;
+  $("cover").classList.add("opened"); sa.style.transform = "";
+  setTimeout(function () { $("cover").classList.add("leaving"); }, 3000);
+  setTimeout(function () { document.body.classList.remove("locked"); $("main").inert = false; scrollTo(0, 0); $("cover").classList.add("gone"); $("inv").classList.add("rise"); if (!calm) { snow($("snow3"), 60, "rgba(255,255,255,.95)"); snow($("snow2"), 30, "rgba(255,255,255,.38)"); } }, 4100);
+  setTimeout(function () { stopSnow(); $("cover").hidden = true; }, 5700);
+}
+$("gift").onclick = $("openBtn").onclick = openGift;
+
+/* RSVP: the number is drawn on the server under a lock. Every answer has its own id, so one
+   phone can register several people, and a retry after a lost connection gets the same number. */
+var list = []; try { list = JSON.parse(store("ny27_list") || "[]"); } catch (e) {}
+function showNums() {
+  $("nums").textContent = "";
+  list.forEach(function (p) { var d = document.createElement("div"), a = document.createElement("span"), s = document.createElement("strong"), n = document.createElement("span");
+    d.className = "num"; a.textContent = "Сіздің ойын нөміріңіз"; s.textContent = "№ " + p.n; n.textContent = p.name; d.append(a, s, n); $("nums").appendChild(d); });
+}
+function show(coming, scroll) { showNums(); $("yes").hidden = !coming; $("no").hidden = coming; $("ask").hidden = true; $("res").hidden = false; if (scroll) $("rsvp").scrollIntoView({ behavior: "smooth" }); }
+if (list.length) show(true, false);
+$("more").onclick = function () { $("f").reset(); $("err").textContent = ""; $("res").hidden = true; $("ask").hidden = false; $("back").hidden = !list.length; $("rsvp").scrollIntoView(); };
+$("back").onclick = function () { show(true, true); };
+$("f").onsubmit = function (e) {
+  e.preventDefault(); var err = $("err"), send = $("send"), name = $("name").value.trim().replace(/\s+/g, " "), c = document.querySelector("input[name=c]:checked");
+  err.textContent = "";
+  if (!name) { err.textContent = "Аты-жөніңізді жазыңыз"; $("name").focus(); return; }
+  if (!c) { err.textContent = "Келетініңізді не келмейтініңізді белгілеңіз"; return; }
+  var coming = c.value === "yes", key = name + "|" + coming, pend = null;
+  try { pend = JSON.parse(store("ny27_pend") || "null"); } catch (x) {}
+  if (!pend || pend.key !== key) { pend = { key: key, id: "ny27-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) }; store("ny27_pend", JSON.stringify(pend)); }
+  send.disabled = true; send.textContent = "Жіберілуде…";
+  function end(m) { send.disabled = false; send.textContent = "Жауап жіберу"; if (m) err.textContent = m; }
+  fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name: name, name2: "", coming: coming, count: coming ? 1 : 0, deviceId: pend.id }) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r || !r.ok || (coming && !(r.numbers && r.numbers.length))) { end("Қате шықты. Қайта басып көріңіз."); return; }
+      store("ny27_pend", null); if (coming) { list.push({ n: r.numbers[0], name: name }); store("ny27_list", JSON.stringify(list)); }
+      end(); show(coming, true);
+    }).catch(function () { end("Байланыс жоқ. Интернетті тексеріп, қайта басыңыз."); });
+};
+</script>
+</body></html>
