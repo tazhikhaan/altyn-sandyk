@@ -72,7 +72,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 
 /* invitation */
 .bg{position:fixed;left:0;right:0;top:0;height:100lvh;background:linear-gradient(rgba(38,0,8,.42),rgba(38,0,8,.55)),url(fon.jpg) 50% 0/cover #3a0206}
-#snow2{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+/* full snow behind the text, only a faint layer in front, so letters stay clear */
+.fall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#snow2{z-index:3}
 main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 40px);text-align:center;color:#fff;overflow:hidden}
 .gold,.card h2,.foot b{font-family:Lobster,var(--d);font-weight:400;letter-spacing:.5px}
 .gold,.foot b{background:linear-gradient(#fffbe6 8%,#ffdf86 42%,#f0a92e 62%,#ffe9a8 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #4a0a00) drop-shadow(0 3px 9px rgba(0,0,0,.7));padding:.08em .1em .16em}
@@ -154,7 +155,7 @@ form .btn{margin:4px auto 0;max-width:none}
   <div class="cbot"><button id="openBtn" type="button"><svg class="cap" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M4 26C2 12 18 4 40 6 70 0 96 6 130 3c40-4 76 4 118 0 38-3 70 3 104 1 28-1 46 6 44 22-1 12-14 13-20 4-6 14-22 14-28 0-8 8-20 8-26-2-8 20-28 18-34 0-10 8-24 6-30-2-8 14-24 14-32 1-10 10-24 8-30-2-8 18-28 18-36 1-8 8-20 8-28 0-10 18-30 16-36-1-10 8-22 6-28-2-8 14-26 14-32 1C26 38 6 40 4 26z"/></svg><span class="shine"></span><span class="lbl">Шақыруды ашу</span><i class="bulb" style="--x:3%;--y:50%;--k:#ffd24a;--t:-0.00s"></i><i class="bulb" style="--x:11%;--y:96%;--k:#5dff9b;--t:-0.45s"></i><i class="bulb" style="--x:26%;--y:100%;--k:#ff7a5c;--t:-0.90s"></i><i class="bulb" style="--x:42%;--y:100%;--k:#ffd24a;--t:-1.35s"></i><i class="bulb" style="--x:58%;--y:100%;--k:#ffd24a;--t:-1.80s"></i><i class="bulb" style="--x:74%;--y:100%;--k:#5dff9b;--t:-2.25s"></i><i class="bulb" style="--x:89%;--y:96%;--k:#ff7a5c;--t:-2.70s"></i><i class="bulb" style="--x:97%;--y:50%;--k:#ffd24a;--t:-3.15s"></i></button></div>
 </div>
 
-<div class="bg"></div><canvas id="snow2"></canvas>
+<div class="bg"></div><canvas class="fall" id="snow3"></canvas><canvas class="fall" id="snow2"></canvas>
 <main id="main" inert>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#bcd6ee"/></linearGradient></svg>
   <div class="garl" aria-hidden="true"><img src="shyrsha-butaq.webp" alt=""><i class="ball R" style="--x:10%;--h:84px;--s:46px;--t:-0s"></i><i class="ball G" style="--x:24%;--h:60px;--s:30px;--t:-1s"></i><i class="ball E" style="--x:37%;--h:92px;--s:34px;--t:-2.4s"></i><i class="ball G" style="--x:64%;--h:88px;--s:38px;--t:-0.7s"></i><i class="ball R" style="--x:77%;--h:58px;--s:32px;--t:-3s"></i><i class="ball E" style="--x:90%;--h:90px;--s:44px;--t:-1.8s"></i><i class="bulb" style="--x:4%;--y:40px;--k:#ffb52e;--t:-0.00s"></i><i class="bulb" style="--x:16%;--y:30px;--k:#ff4a3d;--t:-0.31s"></i><i class="bulb" style="--x:29%;--y:44px;--k:#ffd86b;--t:-0.62s"></i><i class="bulb" style="--x:43%;--y:30px;--k:#ff4a3d;--t:-0.93s"></i><i class="bulb" style="--x:55%;--y:46px;--k:#ffb52e;--t:-1.24s"></i><i class="bulb" style="--x:70%;--y:30px;--k:#ffd86b;--t:-1.55s"></i><i class="bulb" style="--x:83%;--y:42px;--k:#ff4a3d;--t:-1.86s"></i><i class="bulb" style="--x:95%;--y:34px;--k:#ffb52e;--t:-2.17s"></i></div>
@@ -257,7 +258,7 @@ var opened = false;
 function openGift() {
   if (opened) return; opened = true; bells();
   $("cover").classList.add("opened"); $("title").hidden = true; $("hello").hidden = false;
-  setTimeout(function () { document.body.classList.remove("locked"); $("main").inert = false; scrollTo(0, 0); $("cover").classList.add("gone"); $("inv").classList.add("rise"); if (!calm) snow($("snow2"), 60, "rgba(255,255,255,.9)"); }, 2150);
+  setTimeout(function () { document.body.classList.remove("locked"); $("main").inert = false; scrollTo(0, 0); $("cover").classList.add("gone"); $("inv").classList.add("rise"); if (!calm) { snow($("snow3"), 60, "rgba(255,255,255,.95)"); snow($("snow2"), 30, "rgba(255,255,255,.38)"); } }, 2150);
   setTimeout(function () { stopSnow(); $("cover").hidden = true; }, 3200);
 }
 $("gift").onclick = $("openBtn").onclick = openGift;
