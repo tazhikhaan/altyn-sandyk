@@ -122,6 +122,7 @@ h1.gold{font-size:clamp(42px,12.4vw,60px);line-height:1.08}
 .print+.print{transform:rotate(1.6deg);margin-top:30px}
 .print figcaption{text-wrap:balance}
 .print img{width:100%;height:auto;display:block;border-radius:3px;margin-bottom:12px}
+.foot small{display:block;margin-top:14px;font-size:14px;font-weight:500;opacity:.8}
 /* reply letter */
 .card{padding:46px 22px 30px;color:var(--ink);border:9px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(135deg,#c81f2a 0 13px,#fff 13px 26px) border-box;box-shadow:0 16px 34px rgba(0,0,0,.5)}
 .card .cap{left:-14px;right:-14px;top:-30px;width:calc(100% + 28px)}
@@ -142,6 +143,7 @@ form .btn{margin:4px auto 0;max-width:none}
 .lnk{display:block;margin:20px auto 0;padding:12px;font-weight:700;font-size:20px;color:var(--red);text-decoration:underline;text-underline-offset:5px}
 .foot{padding:38px 4px 0;font-size:21px;font-weight:600;text-shadow:0 1px 3px #200,0 0 14px #200;text-wrap:balance}
 .foot b{display:block;font-size:clamp(34px,9.6vw,46px);line-height:1.15;margin-top:14px;text-shadow:none}
+#mute{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:5;width:58px;height:58px;border-radius:50%;border:2px solid #ffd670;background:#8a0711;font-size:26px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
 .rise{animation:rise 1.8s ease-out both}
 @keyframes rise{from{transform:translateY(34px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.lamp{opacity:.8}#santa,.shine::after{animation:none}}
@@ -159,6 +161,7 @@ form .btn{margin:4px auto 0;max-width:none}
   <div class="cbot"><button id="openBtn" type="button"><svg class="cap" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#sn)" d="M4 26C2 12 18 4 40 6 70 0 96 6 130 3c40-4 76 4 118 0 38-3 70 3 104 1 28-1 46 6 44 22-1 12-14 13-20 4-6 14-22 14-28 0-8 8-20 8-26-2-8 20-28 18-34 0-10 8-24 6-30-2-8 14-24 14-32 1-10 10-24 8-30-2-8 18-28 18-36 1-8 8-20 8-28 0-10 18-30 16-36-1-10 8-22 6-28-2-8 14-26 14-32 1C26 38 6 40 4 26z"/></svg><span class="shine"></span><span class="lbl">Шақыруды ашу</span><i class="bulb" style="--x:3%;--y:50%;--k:#ffd24a;--t:-0.00s"></i><i class="bulb" style="--x:11%;--y:96%;--k:#5dff9b;--t:-0.45s"></i><i class="bulb" style="--x:26%;--y:100%;--k:#ff7a5c;--t:-0.90s"></i><i class="bulb" style="--x:42%;--y:100%;--k:#ffd24a;--t:-1.35s"></i><i class="bulb" style="--x:58%;--y:100%;--k:#ffd24a;--t:-1.80s"></i><i class="bulb" style="--x:74%;--y:100%;--k:#5dff9b;--t:-2.25s"></i><i class="bulb" style="--x:89%;--y:96%;--k:#ff7a5c;--t:-2.70s"></i><i class="bulb" style="--x:97%;--y:50%;--k:#ffd24a;--t:-3.15s"></i></button></div>
 </div>
 
+<button id="mute" type="button" aria-label="Музыканы өшіру" hidden>🔊</button>
 <div class="bg"></div><canvas class="fall" id="snow3"></canvas><canvas class="fall" id="snow2"></canvas>
 <main id="main" inert>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#bcd6ee"/></linearGradient></svg>
@@ -212,13 +215,14 @@ form .btn{margin:4px auto 0;max-width:none}
     </div>
   </section>
 
-  <div class="foot">Келер жыл денсаулық, береке мен бақыт әкелсін! Жаңа жылдарыңыз құтты болсын!<br><b>Құрметпен,<br>Сабырхандар әулеті</b></div>
+  <div class="foot">Келер жыл денсаулық, береке мен бақыт әкелсін! Жаңа жылдарыңыз құтты болсын!<br><b>Құрметпен,<br>Сабырхандар әулеті</b><small>Музыка: Ikson – First Snow</small></div>
   <div class="garl low" aria-hidden="true"><img src="shyrsha-butaq.webp" alt=""></div>
 </main>
 
 <script>
 /* ===== SETTINGS ===== */
 var API_URL = "https://script.google.com/macros/s/AKfycbyCaRCEGJ2RiXJ70scZsvn54LxHwzUVWy9dliltllGMlTPT0PczwQgYt0M_U-ovfkvN/exec";
+var MUSIC = "muzyka.mp3";        // background music file in this folder, e.g. "muzyka.mp3"; empty = none
 /* ==================== */
 function $(i) { return document.getElementById(i); }
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
@@ -264,9 +268,25 @@ var ch = $("chime"), rang = false; ch.volume = .8;
 function ring() { if (rang) return; var p = ch.play(); if (p) p.then(function () { rang = true; }).catch(function () {}); }
 ring();
 ["touchend", "click", "keydown"].forEach(function (n) { document.addEventListener(n, ring, { capture: true, passive: true }); });
+/* background music: starts when the Ho-ho-ho ends, loops, has a mute button.
+   It is touched silently inside the tap, otherwise iPhones refuse to start it later. */
+var mus = null, wantMusic = true, mb = $("mute");
+if (MUSIC) { mus = new Audio(MUSIC); mus.loop = true; mus.preload = "metadata"; }
+function musicPrime() { if (!mus) return; mus.muted = true; var p = mus.play(); if (p) p.catch(function () {}); }
+function musicStart() {
+  if (!mus || !mus.muted) return;
+  mus.currentTime = 0; mus.muted = false; mus.volume = 0; mb.hidden = false;
+  var p = mus.play(); if (p) p.catch(function () { wantMusic = false; mark(); });
+  var v = 0, k = setInterval(function () { v = Math.min(1, v + .04); mus.volume = v; if (v >= 1) clearInterval(k); }, 100);
+}
+function mark() { mb.textContent = wantMusic ? "🔊" : "🔇"; mb.setAttribute("aria-label", wantMusic ? "Музыканы өшіру" : "Музыканы қосу"); }
+mb.onclick = function () { wantMusic = !wantMusic; if (wantMusic) mus.play(); else mus.pause(); mark(); };
+document.addEventListener("visibilitychange", function () { if (!mus || mus.muted) return; if (document.hidden) mus.pause(); else if (wantMusic) mus.play(); });
+$("ho").addEventListener("ended", musicStart);
 var opened = false;
 function openGift() {
   if (opened) return; opened = true; var hp = $("ho").play(); if (hp) hp.catch(bells);   // bells only if the recording cannot play
+  musicPrime(); setTimeout(musicStart, 8000);
   /* freeze Santa where he is, so he glides back instead of jumping */
   var sa = $("santa"); sa.style.transform = getComputedStyle(sa).transform; sa.style.animation = "none"; void sa.offsetWidth;
   $("cover").classList.add("opened"); sa.style.transform = "";
