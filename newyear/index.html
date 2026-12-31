@@ -122,6 +122,7 @@ h1.gold{font-size:clamp(42px,12.4vw,60px);line-height:1.08}
 .print+.print{transform:rotate(1.6deg);margin-top:30px}
 .print figcaption{text-wrap:balance}
 .print img{width:100%;height:auto;display:block;border-radius:3px;margin-bottom:12px}
+.foot small{display:block;margin-top:14px;font-size:14px;font-weight:500;opacity:.8}
 /* reply letter */
 .card{padding:46px 22px 30px;color:var(--ink);border:9px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(135deg,#c81f2a 0 13px,#fff 13px 26px) border-box;box-shadow:0 16px 34px rgba(0,0,0,.5)}
 .card .cap{left:-14px;right:-14px;top:-30px;width:calc(100% + 28px)}
@@ -214,14 +215,14 @@ form .btn{margin:4px auto 0;max-width:none}
     </div>
   </section>
 
-  <div class="foot">Келер жыл денсаулық, береке мен бақыт әкелсін! Жаңа жылдарыңыз құтты болсын!<br><b>Құрметпен,<br>Сабырхандар әулеті</b></div>
+  <div class="foot">Келер жыл денсаулық, береке мен бақыт әкелсін! Жаңа жылдарыңыз құтты болсын!<br><b>Құрметпен,<br>Сабырхандар әулеті</b><small>Музыка: Ikson – First Snow</small></div>
   <div class="garl low" aria-hidden="true"><img src="shyrsha-butaq.webp" alt=""></div>
 </main>
 
 <script>
 /* ===== SETTINGS ===== */
 var API_URL = "https://script.google.com/macros/s/AKfycbyCaRCEGJ2RiXJ70scZsvn54LxHwzUVWy9dliltllGMlTPT0PczwQgYt0M_U-ovfkvN/exec";
-var MUSIC = "";        // background music file in this folder, e.g. "muzyka.mp3"; empty = none
+var MUSIC = "muzyka.mp3";        // background music file in this folder, e.g. "muzyka.mp3"; empty = none
 /* ==================== */
 function $(i) { return document.getElementById(i); }
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
@@ -270,13 +271,13 @@ ring();
 /* background music: starts when the Ho-ho-ho ends, loops, has a mute button.
    It is touched silently inside the tap, otherwise iPhones refuse to start it later. */
 var mus = null, wantMusic = true, mb = $("mute");
-if (MUSIC) { mus = new Audio(MUSIC); mus.loop = true; mus.preload = "auto"; }
+if (MUSIC) { mus = new Audio(MUSIC); mus.loop = true; mus.preload = "metadata"; }
 function musicPrime() { if (!mus) return; mus.muted = true; var p = mus.play(); if (p) p.catch(function () {}); }
 function musicStart() {
   if (!mus || !mus.muted) return;
-  mus.currentTime = 0; mus.muted = false; mus.volume = calm ? .5 : 0; mb.hidden = false;
+  mus.currentTime = 0; mus.muted = false; mus.volume = 0; mb.hidden = false;
   var p = mus.play(); if (p) p.catch(function () { wantMusic = false; mark(); });
-  var v = 0, k = setInterval(function () { v = Math.min(.5, v + .025); mus.volume = v; if (v >= .5) clearInterval(k); }, 100);
+  var v = 0, k = setInterval(function () { v = Math.min(1, v + .04); mus.volume = v; if (v >= 1) clearInterval(k); }, 100);
 }
 function mark() { mb.textContent = wantMusic ? "🔊" : "🔇"; mb.setAttribute("aria-label", wantMusic ? "Музыканы өшіру" : "Музыканы қосу"); }
 mb.onclick = function () { wantMusic = !wantMusic; if (wantMusic) mus.play(); else mus.pause(); mark(); };
